@@ -1,8 +1,12 @@
 *{box-sizing:border-box}
 :root{--ink:#233c55;--blue:#accfea;--paper:#fffdf6;--line:#27486333}
 body{margin:0;color:var(--ink);font:16px/1.55 system-ui,sans-serif;background:#eee9df}
-body:before,.cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' width='140' height='140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.14' d='M0 0h140v140H0z'/%3E%3C/svg%3E")}
-body:before{position:fixed;z-index:-1}
+.cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' width='140' height='140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.14' d='M0 0h140v140H0z'/%3E%3C/svg%3E")}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:#ebd6b9 url("images/maple.jpg") center / cover no-repeat;
+ opacity:.68
+}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 a:hover{text-decoration:underline}
@@ -109,7 +113,20 @@ dialog button{border:none;background:transparent;padding:8px}
 .cutout img{width:100%}
 .desk .object{position:absolute;box-shadow:2px 6px 9px #43290835;pointer-events:auto;transition:translate .25s}
 .desk .object:hover{translate:0 -4px}
-.ruler{left:-110px;top:21%;transform:rotate(-58deg);width:360px;height:61px;border-radius:4px;background:repeating-linear-gradient(90deg,#604530 0 1px,transparent 1px 7px) 0 0/100% 12px no-repeat,repeating-linear-gradient(90deg,#604530 0 1px,transparent 1px 35px) 0 0/100% 20px no-repeat,#e6c493;border:1px solid #b29470;padding:21px 0;color:#644b37;font:13px monospace;letter-spacing:3px;white-space:nowrap;overflow:hidden}
+.desk .snapshot{
+ max-width:14vw;background:#fffdf6;padding:9px 9px 6px;
+ box-shadow:0 1px 2px #482a183b,2px 6px 10px #482a1833;
+}
+.snapshot span{display:block;aspect-ratio:1;overflow:hidden;position:relative}
+.snapshot img{position:absolute;width:225%;left:-33%;top:-164%}
+.snapshot em{margin-top:6px;font-size:clamp(15px,1.5vw,22px)}
+.snapshot:before{
+ content:"";position:absolute;z-index:1;top:-9px;left:23%;width:54%;height:21px;
+ transform:rotate(5deg);background:#f7e6bacc;box-shadow:0 1px 2px #3d280b12
+}
+@media(max-width:1119px){
+ .desk .snapshot{left:-10px!important;max-width:13vw}
+}
 .board{right:-26px;top:12%;width:190px;height:130px;transform:rotate(24deg);border-radius:9px;border:3px solid #347665;background:radial-gradient(circle,#d9bd7f 3px,#16393b 4px,transparent 5px) 0 5px/14px 14px repeat-x,radial-gradient(circle,#d9bd7f 3px,#16393b 4px,transparent 5px) 0 105px/14px 14px repeat-x,repeating-linear-gradient(45deg,#488b78 0 2px,transparent 2px 10px),#347e70}
 .board i{position:absolute;inset:37px 54px;background:radial-gradient(circle at 10px 10px,#555 3px,transparent 4px),#33383a;box-shadow:0 3px 4px #0007}
 .board i:after{content:"";position:absolute;inset:-7px 4px;background:repeating-linear-gradient(90deg,#cdcdba 0 4px,transparent 4px 9px);z-index:-1}
@@ -205,7 +222,6 @@ video{aspect-ratio:16/9;background:#253342}
 .gallery{padding:40px}
 @media(max-width:1200px){
  .desk .board{right:-110px!important}
- .desk .ruler{left:-164px!important}
  .desk .tape{left:-40px!important}
  .desk .pencil{right:3%!important}
 }
