@@ -18,6 +18,7 @@ const projects = [
   {
     "id": "edna",
     "tab": "eDNA",
+    "tabLabel": "eDNA Sampler",
     "section": 0,
     "title": "Autonomous eDNA Sampling System",
     "image": "images/edna-usv.png",
@@ -47,6 +48,7 @@ const projects = [
   {
     "id": "detector",
     "tab": "Detector",
+    "tabLabel": "ChipSat Detector",
     "section": 0,
     "title": "Handheld ChipSat Detector",
     "image": "images/chipsat-detector-photo.jpg",
@@ -68,6 +70,7 @@ const projects = [
   {
     "id": "deployer",
     "tab": "Deployer",
+    "tabLabel": "ChipSat Deployer",
     "section": 0,
     "title": "Chip Sat Deployer",
     "image": "images/deployer.png",
@@ -86,18 +89,21 @@ const projects = [
   {
     "id": "wall-e",
     "tab": "WALL-E",
+    "tabLabel": "Interactive WALL-E",
     "section": 1,
     "title": "Interactive WALL-E"
   },
   {
     "id": "pat-pat",
     "tab": "Pat Pat",
+    "tabLabel": "Pat Pat Satellite",
     "section": 1,
     "title": "Pat Pat Satellite"
   },
   {
     "id": "airxrp",
     "tab": "AirXRP",
+    "tabLabel": "AirXRP Drone",
     "section": 1,
     "title": "AirXRP Educational Drone",
     "image": "images/airxrp-drone.jpg",
@@ -140,6 +146,7 @@ const projects = [
   {
     "id": "agxrp",
     "tab": "AgXRP",
+    "tabLabel": "AgXRP Clip",
     "section": 1,
     "title": "AgXRP z-section connection",
     "image": "images/AgXRP.png",
@@ -176,6 +183,7 @@ const projects = [
   {
     "id": "fpga",
     "tab": "FPGA",
+    "tabLabel": "FPGA Monitor",
     "section": 1,
     "title": "FPGA Door Monitor",
     "image": "images/ece2300.jpg",
@@ -195,6 +203,7 @@ const projects = [
   {
     "id": "gastly",
     "tab": "Gastly",
+    "tabLabel": "Gastly Humidifier",
     "section": 2,
     "title": "Gastly Humidifier",
     "image": "images/gastly1.png",
@@ -213,6 +222,7 @@ const projects = [
   {
     "id": "pokeball",
     "tab": "Pokéball",
+    "tabLabel": "Pokéball Lamp",
     "section": 2,
     "title": "Pokeball Lamp",
     "image": "images/pokeball0.png",
@@ -234,6 +244,7 @@ const projects = [
   {
     "id": "crafts",
     "tab": "Crochet",
+    "tabLabel": "Crocheted Crafts",
     "title": "Crocheted Crafts",
     "section": 2
   },

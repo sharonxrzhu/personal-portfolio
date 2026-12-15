@@ -90,7 +90,7 @@ function tabs(id){
     const selected = project===active ? 'aria-current="page"' : '';
     return `<a class="cat${project.section}" href="#${project.id}" ${selected}
       title="${project.title}" aria-label="${project.title}">
-      <span>${project.tab||project.title}</span><small>${folio(project.id)}</small></a>`;
+      <span>${project.tabLabel||project.tab||project.title}</span><span>${project.tab||project.title}</span></a>`;
   });
   return `<nav class="tabs" aria-label="Sections">${top.join('')}</nav>
     <nav class="project-tabs" aria-label="Projects">${side.join('')}</nav>`;

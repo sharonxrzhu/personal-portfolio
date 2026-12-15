@@ -32,8 +32,8 @@ function transition(old,rect,from,to){
     const dy=flat.top-open.top;
     spread.style.transformOrigin='50% 0';
     spread.animate([
-      {transform:`translate(${dx}px,${dy}px) scale(${2*flat.width/open.width},${flat.height/open.height})`,clipPath:'inset(-48px -112px 0 50%)'},
-      {transform:'none',clipPath:'inset(-48px -112px 0 0)'}
+      {transform:`translate(${dx}px,${dy}px) scale(${2*flat.width/open.width},${flat.height/open.height})`,clipPath:'inset(-48px -150px 0 50%)'},
+      {transform:'none',clipPath:'inset(-48px -150px 0 0)'}
     ],options).onfinish=()=>{hinge.remove();if(!opening){spread.remove();book.style.visibility='';}};
     hinge.animate([{transform:'perspective(1800px) rotateY(0)'},{transform:'perspective(1800px) rotateY(-179deg)'}],options);
     return;
