@@ -19,7 +19,6 @@ const projects = [
     "title": "Autonomous eDNA Sampling System",
     "image": "images/edna-usv.png",
     "alt": "Autonomous eDNA sampler deployed on an unmanned surface vehicle",
-    "summary": "Designed a modular robotic system that collects, filters, dries, and preserves aquatic eDNA samples, with automated depth control and wireless integration.",
     "tags": [
       "Mechatronics",
       "ESP32",
@@ -32,14 +31,35 @@ const projects = [
       "images/edna-electronics.png",
       "images/edna-poster.png"
     ],
-    "description": "At Cornell's Collective Embodied Intelligence Lab, I have taken ownership of the mechanical and electrical development of a low-cost, modular environmental DNA (eDNA) sampling system for aquatic environments. I designed and prototyped a motorized spool and Hall-effect depth-tracking mechanism, as well as fluid-handling hardware integrating pumps, flow and turbidity sensors, servo-actuated pinch valves, and a linear actuator. The automated workflow collects water, filters the sample, air-dries the filter, and injects preservation solution. I developed the embedded control system using Arduino prototypes and later worked on ESP32 Bluetooth Low Energy communication for integration with an unmanned surface vehicle. The project was featured at NERC 2026 and received support through Cornell's Dean Archer Undergraduate Research Program.",
-    "institution": "Cornell · Collective Embodied Intelligence Lab"
+    "institution": "Cornell · Collective Embodied Intelligence Lab",
+    "goal": "Develop a low-cost, autonomous environmental DNA sampling system for aquatic biodiversity monitoring that can be integrated into an unmanned surface vehicle.",
+    "contributions": [
+      "Designed a motorized water collection mechanism with Hall-effect depth tracking.",
+      "Developed mechanical assemblies and integrated pumps, sensors, servo-actuated pinch valves, and a linear actuator.",
+      "Designed the power and control circuitry and developed Arduino and ESP32 firmware."
+    ],
+    "results": "Developed a working prototype capable of automating water collection, filtration, air drying, and sample preservation. The project was featured at NERC 2026, and I received $1,800 in research funding through Cornell’s Dean Archer Undergraduate Research Program."
   },
   {
     "id": "fluorometer",
     "tab": "Fluorometer",
     "section": 0,
-    "title": "Custom Chlorophyll Fluorometer"
+    "title": "Wireless Water Quality Monitor & Chlorophyll Fluorometer",
+    "image": "images/wireless-water-quality.svg",
+    "alt": "Conceptual overview of the fluorometer’s LED, optical filter, photodiode and transimpedance amplifier",
+    "tags": [
+      "Optical sensing",
+      "Analog circuits",
+      "ESP32"
+    ],
+    "media": [],
+    "goal": "Develop a low-cost wireless sensing system for monitoring water quality and chlorophyll concentration in aquatic environments.",
+    "contributions": [
+      "Designed a custom chlorophyll fluorometer using a blue excitation LED, optical filter, photodiode, and transimpedance amplifier.",
+      "Researched amplifier circuit design, including gain, bandwidth, and stability.",
+      "Developed ESP32-based firmware for sensor data acquisition and wireless communication."
+    ],
+    "results": "Developed a prototype fluorometer and conducted preliminary electrical and optical testing. Calibration against research-grade instrumentation is in progress in collaboration with ecology researchers at Cornell."
   },
   {
     "id": "detector",
@@ -49,7 +69,6 @@ const projects = [
     "title": "Handheld ChipSat Detector",
     "image": "images/chipsat-detector-photo.jpg",
     "alt": "Handheld ChipSat detector with antenna and OLED display",
-    "summary": "Designed a handheld ChipSat ground detector PCB integrating a microcontroller, 915 MHz LoRa radio, GPS, magnetometer, and OLED display.",
     "tags": [
       "PCB Design",
       "Altium",
@@ -60,18 +79,24 @@ const projects = [
       "images/chipsat-detector-photo.jpg",
       "images/chipsat-detector-pcb.jpg"
     ],
-    "description": "As an undergraduate researcher in Cornell's Space Systems Design Studio, I designed a compact handheld detector for receiving and displaying telemetry from ChipSat spacecraft. I developed a custom PCB in Altium Designer integrating an ATmega328P microcontroller, an RFM95W 915 MHz LoRa transceiver, a MAX-M10S GPS receiver, a magnetometer, and an OLED display. I also developed and tested the LoRa ground receiver using the RadioHead library, including reception and display of packet data and radio-signal metrics such as RSSI and SNR. I designed a 3D-printed enclosure to package the electronics into a portable system.",
-    "institution": "Cornell · Space Systems Design Studio"
+    "institution": "Cornell · Space Systems Design Studio",
+    "goal": "Develop a portable device capable of receiving wireless telemetry from miniature satellites and assisting with their localization and recovery after deployment.",
+    "contributions": [
+      "Designed a custom PCB in Altium Designer integrating a microcontroller, LoRa transceiver, GPS receiver, magnetometer, and OLED display.",
+      "Performed PCB assembly, board bring-up, and antenna impedance tuning using a vector network analyzer.",
+      "Developed and tested LoRa receiver firmware and designed a 3D-printed enclosure.",
+      "Developed a revised PCB incorporating the Wio-E5 wireless module and an improved power regulation system."
+    ],
+    "results": "Successfully established LoRa communication with ChipSats and verified telemetry reception. Developed a second hardware revision to address component obsolescence and improve power management."
   },
   {
     "id": "deployer",
     "tab": "Deployer",
     "tabLabel": "ChipSat Deployer",
     "section": 0,
-    "title": "Chip Sat Deployer",
+    "title": "ChipSat Deployment Mechanism",
     "image": "images/deployer.png",
     "alt": "Chip Sat Deployer",
-    "summary": "Co-designed and built a 3D-printed deployer for a chip satellite, tested by mounting to an RC aircraft. Uses a servo motor and rubber band release mechanism.",
     "tags": [
       "3D printing",
       "Fusion 360"
@@ -80,7 +105,13 @@ const projects = [
       "images/deployer.MOV",
       "images/deployer.png"
     ],
-    "description": "Co-designed and built a 3D-printed deployer mechanism for a chip satellite with a master student researcher, tested by mounting to an RC aircraft. The deployer uses a servo motor to release the satellite with the force of a rubber band. The housing was designed in Fusion 360 with tight tolerances for a secure hold during flight, and a timed release mechanism ensures a clean deployment trajectory. Multiple iterations were printed and tested on the ground before the final RC aircraft flight test."
+    "goal": "Develop a lightweight mechanism capable of securely carrying and releasing ChipSats from an RC aircraft for deployment testing.",
+    "contributions": [
+      "Co-designed a servo-actuated release mechanism using Fusion 360 and 3D printing.",
+      "Integrated a spring-loaded door and rubber-band ejection mechanism.",
+      "Iterated the mechanical design to improve release reliability and prevent the satellite from becoming jammed."
+    ],
+    "results": "Produced a functional deployment mechanism through iterative prototyping and ground testing, and integrated it onto an RC aircraft for flight testing."
   },
   {
     "id": "airxrp",
@@ -90,7 +121,6 @@ const projects = [
     "title": "AirXRP Educational Drone",
     "image": "images/airxrp-drone.jpg",
     "alt": "AirXRP quadrotor drone outdoors",
-    "summary": "Built an educational quadrotor platform at DEKA, including a custom interface PCB, MicroPython navigation APIs, and PID flight-control debugging.",
     "tags": [
       "PCB Design",
       "MicroPython",
@@ -103,27 +133,32 @@ const projects = [
       "images/airxrp-box.jpg",
       "images/airxrp-code.jpg"
     ],
-    "description": "During my electrical engineering internship at DEKA Research & Development, I contributed to the AirXRP educational quadrotor platform. I designed a custom PCB shield connecting the XRP controller to a camera, GPS receiver, and flight controller using interfaces such as UART, SPI, and GPIO. I also implemented MicroPython libraries and navigation APIs to simplify student development. When flight tests exposed motor overheating, I traced the issue to excessive derivative gain and vibration in the PID controller, retuned the controller, and improved hardware integration. The platform achieved approximately ten minutes of flight with a two-pound payload, and 35 kits were ordered for use as an educational starter platform.",
-    "institution": "DEKA Research & Development"
+    "institution": "DEKA Research & Development",
+    "goal": "Develop an accessible, programmable quadrotor platform that introduces students to autonomous flight, robotics, and embedded programming through an educational aerospace competition.",
+    "contributions": [
+      "Designed a custom PCB shield interfacing the XRP controller with a flight controller, camera, and GPS receiver.",
+      "Developed MicroPython libraries and APIs for drone control, autonomous navigation, and sensor integration.",
+      "Diagnosed recurring motor overheating and optimized PID gains and flight-control parameters.",
+      "Conducted hardware integration and flight testing."
+    ],
+    "results": "Achieved approximately 10 minutes of reliable flight while carrying a two-pound payload. AirXRP was selected as the official starter platform for the STEM-ED Aerospace Robotics Competition, with 35 kits ordered for student use."
   },
   {
     "id": "pat-pat",
     "tab": "Pat Pat",
     "tabLabel": "Pat Pat Satellite",
     "section": 1,
-    "title": "Pat Pat Satellite – Interactive CubeSat Robot",
+    "title": "Pat Pat Satellite",
     "institution": "Cornell ECE 4760 · Ithaca, NY",
     "date": "Fall 2026",
     "image": "images/pat-pat.jpg",
     "alt": "Pat Pat Satellite on its stand with an OLED face and two solar panel wings",
-    "summary": "Our desktop CubeSat robot uses a reaction wheel to turn toward a light source and tilts its solar panels to track the light. A pat on its head changes the expression on its OLED face.",
     "tags": [
       "RP2350",
       "Embedded C",
       "Capacitive touch",
       "OLED"
     ],
-    "description": "I designed and assembled the protoboard, wired the satellite, and tested each component as I connected it. I also adjusted the CAD models to fit the flywheel screws and mount a capacitive touch sensor behind the plastic faceplate.\nI wrote the embedded C firmware for touch sensing and drew the expressions on the OLED. The firmware filters brief changes in the sensor signal so a single pat registers once.\nEach pat triggers a random expression. Pat the robot too many times and it gets angry.",
     "media": [
       "images/pat-pat-faces.png",
       "images/pat-pat-wiring.png"
@@ -131,7 +166,15 @@ const projects = [
     "links": {
       "Report & simulator": "https://ashee-b-bansaal.github.io/pat-pat-satellite-report/",
       "GitHub": "https://github.com/sharonxrzhu/pat_pat_satellite"
-    }
+    },
+    "goal": "Combine the functionality of a CubeSat with the personality of a robotic pet, creating an interactive desktop robot that demonstrates satellite attitude control and responds expressively to human interaction.",
+    "contributions": [
+      "Designed and assembled a soldered protoboard integrating power regulation, sensors, motor drivers, and actuators.",
+      "Developed embedded C firmware for capacitive touch detection, animated OLED facial expressions, and emotion-based behaviors.",
+      "Refined CAD models to improve component mounting, mechanical tolerances, and assembly.",
+      "Performed electrical integration and individual component testing."
+    ],
+    "results": "Created a functional desktop satellite robot featuring reaction-wheel attitude control, light-tracking solar panels, wireless monitoring and control, and touch-responsive facial expressions."
   },
   {
     "id": "wall-e",
@@ -143,14 +186,12 @@ const projects = [
     "date": "Fall 2026",
     "image": "images/wall-e.jpg",
     "alt": "WALL-E on treads with raised arms, a camera in its head and a smiling display",
-    "summary": "Our Raspberry Pi 4 robot tracks faces with its camera and answers spoken questions offline. Both speech recognition and large language model (LLM) inference run on the Pi. A Bluetooth controller lets you take over the treads, head, and arms.",
     "tags": [
       "Raspberry Pi 4",
       "Python",
       "Bluetooth",
       "3D printing"
     ],
-    "description": "I led mechanical design and fabrication. I adapted the CAD models, 3D-printed the custom parts, and painted them to give WALL-E a worn finish. The head pans and tilts so the camera moves with it.\nI wired and assembled the electronics and wrote the first Bluetooth control program in Python using Pygame. I tested joystick mappings, dead zones, and servo movement on the assembled robot.\nOur team integrated those controls into the final software so voice and controller modes share the same motors and emergency stop.",
     "media": [
       "images/wall-e-front.png",
       "images/wall-e-back.png"
@@ -159,17 +200,24 @@ const projects = [
       "Project report": "https://sharonxrzhu.github.io/wall-e/",
       "Watch demo": "https://www.youtube.com/watch?v=1BHQFkR23zU",
       "GitHub": "https://github.com/Jyrheeee/wall_e"
-    }
+    },
+    "goal": "Bring WALL-E to life as a miniature interactive robot capable of understanding speech, responding through expressive movements, and engaging naturally with people.",
+    "contributions": [
+      "Modified the mechanical design in Fusion 360 and fabricated the robot through 3D printing and painting.",
+      "Designed and assembled the electrical system integrating a Raspberry Pi 4, DC motors, four servos, a camera, and a PiTFT display.",
+      "Developed Python-based Bluetooth controller software for locomotion, head movements, arm movements, and gestures.",
+      "Conducted hardware testing and actuator calibration."
+    ],
+    "results": "Created a functional interactive robot featuring fully offline speech recognition, on-device LLM inference, real-time face tracking, animated facial expressions, voice-controlled movements, and Bluetooth gamepad control."
   },
   {
     "id": "fpga",
     "tab": "FPGA",
     "tabLabel": "FPGA Monitor",
     "section": 1,
-    "title": "FPGA Door Monitor",
+    "title": "FPGA Door-Monitoring System",
     "image": "images/ece2300.jpg",
     "alt": "FPGA Door Monitor",
-    "summary": "Verilog FPGA system with 50+ hardware modules interfacing a LiDAR sensor to detect motion, drive a buzzer, and count detections. Built for ECE2300 at Cornell.",
     "tags": [
       "FPGA",
       "Verilog"
@@ -178,18 +226,23 @@ const projects = [
       "images/ece2300.MOV",
       "images/ece2300.jpg"
     ],
-    "description": "Developed a Verilog FPGA embedded system with 50+ hardware modules that interfaces with a LiDAR distance sensor to detect motion, drive a buzzer, and maintain a counter of detections for ECE2300 (Digital Logic and Computer Systems) at Cornell University.",
-    "institution": "Cornell · ECE 2300"
+    "institution": "Cornell · ECE 2300",
+    "goal": "Develop a digital hardware system capable of detecting movement near a doorway and recording detection events.",
+    "contributions": [
+      "Developed a Verilog-based FPGA system integrating over 50 hardware modules.",
+      "Interfaced a LiDAR distance sensor with digital processing and control logic.",
+      "Implemented detection counting and audible feedback."
+    ],
+    "results": "Created a functional FPGA-based monitoring system capable of detecting movement, activating a buzzer, and maintaining a count of detection events."
   },
   {
     "id": "pokeball",
-    "tab": "Pokéball",
-    "tabLabel": "Pokéball Lamp",
+    "tab": "Poké Ball",
+    "tabLabel": "Poké Ball Lamp",
     "section": 1,
-    "title": "Pokeball Lamp",
+    "title": "Poké Ball Lamp",
     "image": "images/pokeball0.png",
-    "alt": "Pokeball Lamp",
-    "summary": "A Poké Ball lamp with a machined aluminum stand (lathe & mill) and a custom 3D-printed shade that toggles on/off via the Poké Ball button.",
+    "alt": "Poké Ball Lamp",
     "tags": [
       "Machining",
       "Fusion 360",
@@ -201,7 +254,13 @@ const projects = [
       "images/pokeball1.png",
       "images/pokeball2.JPG"
     ],
-    "description": "A Poké Ball lamp with a machined aluminum stand using a lathe and mill, and a custom 3D-printed lampshade that turns light on and off via the Poké Ball button. The aluminum base was turned on a lathe to a smooth cylinder, then faced and drilled on the mill to accept the lamp hardware. The Poké Ball shell was modeled in Fusion 360 to closely match the proportions of the original, printed in two halves with a hidden push-button switch wired through the stand to toggle the LED."
+    "goal": "Combine my love for Pokémon with mechanical design and fabrication by creating a functional Poké Ball-inspired desk lamp.",
+    "contributions": [
+      "Designed a custom Poké Ball lampshade using Fusion 360 and 3D printing.",
+      "Fabricated an aluminum stand using a lathe and milling machine.",
+      "Integrated LED lighting and a hidden push-button switch into the mechanical assembly."
+    ],
+    "results": "Created a functional decorative lamp that can be turned on and off by pressing the Poké Ball’s center button."
   },
   {
     "id": "gastly",
@@ -211,7 +270,6 @@ const projects = [
     "title": "Gastly Humidifier",
     "image": "images/gastly1.png",
     "alt": "Gastly Humidifier",
-    "summary": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, on a custom sculpted stand made in Blender.",
     "tags": [
       "Blender",
       "3D Printing"
@@ -220,6 +278,12 @@ const projects = [
       "images/gastly.MOV",
       "images/gastly0.png"
     ],
-    "description": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, mounted on a custom gas-like stand made with Blender. The Gastly body was sculpted in Blender to capture the ghost's wispy shape, then exported and printed in translucent filament for a glowing effect. An ultrasonic mist module sits inside the base, and two separate push buttons allow independent control of the RGB LED eyes and the mist output."
+    "goal": "Bring one of my favorite Pokémon to life by creating a humidifier that recreates Gastly’s ghost-like appearance using illuminated mist.",
+    "contributions": [
+      "Taught myself Blender to model organic shapes that would have been difficult to create using conventional parametric CAD.",
+      "Designed and 3D-printed the housing and custom sculpted stand.",
+      "Integrated an ultrasonic mist module, LED lighting, and independent button controls."
+    ],
+    "results": "Created a functional Pokémon-themed humidifier with independently controllable lighting and mist generation, combining digital sculpting, fabrication, and electronics."
   }
 ];

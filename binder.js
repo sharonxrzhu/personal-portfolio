@@ -75,8 +75,13 @@ function project(p){
     photo(src,p.title+' · '+(mediaLabels[src.split('/').pop()]||'Additional photograph'))
   );
   return [
-    heading+photo(p.image,p.alt)+`<p>${p.summary}</p><div class="tags">${p.tags.map(t=>'<span>'+t+'</span>').join('')}</div>`,
-    `<h2>My contributions</h2><p>${p.description.replace(/\s*\n\s*/g,'</p><p>')}</p><div class="media">${media.join('')}</div>
+    heading+photo(p.image,p.alt)+`
+     <h2 class="project-subhead">Project Goal</h2><p>${p.goal}</p>
+     <div class="tags">${p.tags.map(t=>'<span>'+t+'</span>').join('')}</div>`,
+    `<h2>My Contributions</h2>
+     <ul class="contributions">${p.contributions.map(item=>`<li>${item}</li>`).join('')}</ul>
+     <h2 class="project-subhead">Results</h2><p>${p.results}</p>
+     <div class="media">${media.join('')}</div>
      ${links ? `<div class="links project-links">${links}</div>` : ''}`
   ];
 }

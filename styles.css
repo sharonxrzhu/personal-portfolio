@@ -380,3 +380,11 @@ main:has(.stage){padding-top:50px;padding-inline:clamp(22px,4vw,70px) 118px}
 }
 
 .project-links{margin-top:16px;font-weight:600}
+
+.project-subhead,.compact .project-subhead{font-size:1.15em;letter-spacing:-.02em;font-weight:650;margin:1em 0 .35em}
+.project-subhead+p{margin-top:0}
+.contributions{padding-left:1.2em;margin:0}
+.contributions li+li{margin-top:.55em}
+.contributions li::marker{color:#52728c}
+.compact .contributions li+li{margin-top:.35em}
+.cards img[src$=".svg"]{object-fit:contain}
