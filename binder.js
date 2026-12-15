@@ -49,6 +49,10 @@ function photo(src,alt){
   return `<button class="photo" aria-label="Enlarge ${alt}"><img loading="lazy" data-original="${src}" src="${previews[src]||src}" alt="${alt}"></button>`;
 }
 const mediaLabels = {
+  'wall-e-front.png':'Front view of the CAD model',
+  'wall-e-back.png':'Rear view of the CAD model',
+  'pat-pat-faces.png':'OLED expressions for each interaction state',
+  'pat-pat-wiring.png':'Pico 2 W wiring diagram for sensors, motors, display and panels',
   'edna-overview.png':'System overview',
   'edna-electronics.png':'Sampler electronics',
   'edna-poster.png':'Research poster',
@@ -63,13 +67,17 @@ const mediaLabels = {
 function project(p){
   const heading = `<small>${sections[p.section]}</small><h1>${p.title}</h1><div class="affiliation">${[p.institution,p.date].filter(Boolean).join(' · ')}</div>`;
   if(!p.image) return [heading+'<em>Project details coming soon.</em>', '<h2>Explore more</h2>'+group(p.section)];
+  const links = Object.entries(p.links || {}).map(([label,url])=>
+    `<a href="${url}" target="_blank" rel="noopener">${label} ↗</a>`
+  ).join('');
   const media = p.media.filter(src=>src!==p.image).map(src=>
     /\.(mov|mp4)$/i.test(src) ? `<div><video controls playsinline preload="none" poster="${previews[p.image]||p.image}" src="${previews[src]||src}" aria-label="${p.title} demonstration"></video><a href="${src}">Open original video ↗</a></div>` :
     photo(src,p.title+' · '+(mediaLabels[src.split('/').pop()]||'Additional photograph'))
   );
   return [
     heading+photo(p.image,p.alt)+`<p>${p.summary}</p><div class="tags">${p.tags.map(t=>'<span>'+t+'</span>').join('')}</div>`,
-    `<h2>My contributions</h2><p>${p.description.replace(/\s*\n\s*/g,'</p><p>')}</p><div class="media">${media.join('')}</div>`
+    `<h2>My contributions</h2><p>${p.description.replace(/\s*\n\s*/g,'</p><p>')}</p><div class="media">${media.join('')}</div>
+     ${links ? `<div class="links project-links">${links}</div>` : ''}`
   ];
 }
 function spread(id){

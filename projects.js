@@ -132,14 +132,55 @@ const projects = [
     "tab": "WALL-E",
     "tabLabel": "Interactive WALL-E",
     "section": 1,
-    "title": "Interactive WALL-E"
+    "title": "WALL-E – AI-Powered Interactive Robot",
+    "institution": "Cornell ECE 5725 · Ithaca, NY",
+    "date": "Fall 2026",
+    "image": "images/wall-e.jpg",
+    "alt": "WALL-E on treads with raised arms, a camera in its head and a smiling display",
+    "summary": "Our Raspberry Pi 4 robot tracks faces with its camera and answers spoken questions offline. Both speech recognition and large language model (LLM) inference run on the Pi. A Bluetooth controller lets you take over the treads, head, and arms.",
+    "tags": [
+      "Raspberry Pi 4",
+      "Python",
+      "Bluetooth",
+      "3D printing"
+    ],
+    "description": "I led mechanical design and fabrication. I adapted the CAD models, 3D-printed the custom parts, and painted them to give WALL-E a worn finish. The head pans and tilts so the camera moves with it.\nI wired and assembled the electronics and wrote the first Bluetooth control program in Python using Pygame. I tested joystick mappings, dead zones, and servo movement on the assembled robot.\nOur team integrated those controls into the final software so voice and controller modes share the same motors and emergency stop.",
+    "media": [
+      "images/wall-e-front.png",
+      "images/wall-e-back.png"
+    ],
+    "links": {
+      "Project report": "https://sharonxrzhu.github.io/wall-e/",
+      "Watch demo": "https://www.youtube.com/watch?v=1BHQFkR23zU",
+      "GitHub": "https://github.com/Jyrheeee/wall_e"
+    }
   },
   {
     "id": "pat-pat",
     "tab": "Pat Pat",
     "tabLabel": "Pat Pat Satellite",
     "section": 1,
-    "title": "Pat Pat Satellite"
+    "title": "Pat Pat Satellite – Interactive CubeSat Robot",
+    "institution": "Cornell ECE 4760 · Ithaca, NY",
+    "date": "Fall 2026",
+    "image": "images/pat-pat.jpg",
+    "alt": "Pat Pat Satellite on its stand with an OLED face and two solar panel wings",
+    "summary": "Our desktop CubeSat robot uses a reaction wheel to turn toward a light source and tilts its solar panels to track the light. A pat on its head changes the expression on its OLED face.",
+    "tags": [
+      "RP2350",
+      "Embedded C",
+      "Capacitive touch",
+      "OLED"
+    ],
+    "description": "I designed and assembled the protoboard, wired the satellite, and tested each component as I connected it. I also adjusted the CAD models to fit the flywheel screws and mount a capacitive touch sensor behind the plastic faceplate.\nI wrote the embedded C firmware for touch sensing and drew the expressions on the OLED. The firmware filters brief changes in the sensor signal so a single pat registers once.\nEach pat triggers a random expression. Pat the robot too many times and it gets angry.",
+    "media": [
+      "images/pat-pat-faces.png",
+      "images/pat-pat-wiring.png"
+    ],
+    "links": {
+      "Report & simulator": "https://ashee-b-bansaal.github.io/pat-pat-satellite-report/",
+      "GitHub": "https://github.com/sharonxrzhu/pat_pat_satellite"
+    }
   },
   {
     "id": "airxrp",

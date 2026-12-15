@@ -378,3 +378,5 @@ main:has(.stage){padding-top:50px;padding-inline:clamp(22px,4vw,70px) 118px}
  .tabs{height:68px;grid-template-columns:1fr 1fr;gap:2px}
  .tabs a{font-size:11px;padding:0 3px;border-radius:6px 6px 0 0}
 }
+
+.project-links{margin-top:16px;font-weight:600}
