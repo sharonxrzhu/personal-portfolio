@@ -44,6 +44,7 @@ const projects = [
     "tab": "Fluorometer",
     "section": 0,
     "title": "Wireless Water Quality Monitor & Chlorophyll Fluorometer",
+    "institution": "Cornell · Collective Embodied Intelligence Lab",
     "image": "images/water-quality-image.png",
     "alt": "Water quality system diagram, labeled fluorometer prototype and initial photodiode amplifier circuit",
     "tags": [
@@ -51,9 +52,7 @@ const projects = [
       "Analog circuits",
       "ESP32"
     ],
-    "media": [
-      "images/wireless-water-quality.svg"
-    ],
+    "media": [],
     "goal": "Develop a low-cost wireless sensing system for monitoring water quality and chlorophyll concentration in aquatic environments.",
     "contributions": [
       "Designed a custom chlorophyll fluorometer using a blue excitation LED, optical filter, photodiode, and transimpedance amplifier.",
@@ -89,7 +88,7 @@ const projects = [
       "Developed and tested LoRa receiver firmware and designed a 3D-printed enclosure.",
       "Developed a revised PCB incorporating the Wio-E5 wireless module and an improved power regulation system."
     ],
-    "results": "Successfully established LoRa communication with ChipSats and verified telemetry reception. Developed a second hardware revision to address component obsolescence and improve power management."
+    "results": "Successfully established LoRa communication with ChipSats and verified telemetry reception. Currently developing a second hardware revision to address component obsolescence and improve power management."
   },
   {
     "id": "airxrp",
@@ -207,7 +206,8 @@ const projects = [
       "images/ece2300.MOV",
       "images/ece2300.jpg"
     ],
-    "institution": "Cornell · ECE 2300",
+    "institution": "Cornell ECE 2300 · Ithaca, NY",
+    "date": "Fall 2025",
     "goal": "Develop a digital hardware system capable of detecting movement near a doorway and recording detection events.",
     "contributions": [
       "Developed a Verilog-based FPGA system integrating over 50 hardware modules.",

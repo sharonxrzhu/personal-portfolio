@@ -5,21 +5,19 @@ const dialog = document.querySelector('dialog');
 const binder = document.querySelector('#binder');
 const grid = document.querySelector('#grid');
 const contacts = `<div class="links">
-<a href="mailto:xinrongzhu27@gmail.com">xinrongzhu27@gmail.com</a>
+<a href="mailto:xz875@cornell.edu">xz875@cornell.edu</a>
 <a href="https://linkedin.com/in/xinrongzhu">LinkedIn ↗</a>
 <a href="https://github.com/sharonxrzhu">GitHub ↗</a>
 <a href="images/Xinrong_Zhu_Resume.pdf" download>Download résumé ↓</a></div>`;
-const about = `<small>About me · Xinrong Zhu</small><h1>Hi, I’m Xinrong!</h1>
+const about = `<small>About me · Xinrong Zhu</small><h2>Hi, I’m Xinrong (shin-rong)!</h2>
   <div class="portrait" role="group" aria-label="Photos of Xinrong">
     <button class="suit"><img src="images/headshot_1.png" alt="Enlarge Xinrong in a suit and green tie"></button>
     <button class="hat"><img src="images/headshot_3.png" alt="Enlarge Xinrong wearing an animal hat"></button>
     <button class="sunglasses"><img src="images/headshot_4.png" alt="Enlarge Xinrong in red sunglasses"></button>
     <button class="costume"><img src="images/headshot_2.png" alt="Enlarge Xinrong in an orange costume"></button>
   </div>
-  <em>Xinrong (shin-rong) Zhu</em>
   <p>I study Electrical and Computer Engineering at Cornell University, with a minor in Robotics.</p>
-  <p>I love building things that bring electronics, code, and mechanical design together. My research spans aquatic eDNA sampling and ChipSat hardware.</p>
-  <p>Outside the lab, I enjoy crochet, crafting, gaming, snowboarding, break dancing, and Pokémon.</p>
+  <p>I like building things.</p>
   ${contacts}`;
 const skills = [
   `<small>Toolkit</small><h1>Skills</h1>
@@ -27,10 +25,7 @@ const skills = [
   <h3>CAD & fabrication</h3><p>Fusion 360, 3D printing, CNC (lathe, mill, drill press), soldering, AutoCAD</p>
   <h3>Lab & tools</h3><p>Oscilloscope, multimeter, power supplies, Microsoft Office, Git/GitHub, VS Code</p>
   <h3>Languages</h3>English (native), Chinese (native)`,
-  `<small>Cornell University</small><h2>Education & experience</h2>
-  <p>Electrical and Computer Engineering · Minor in Robotics</p>
-  <h3>Research</h3><p>Collective Embodied Intelligence Lab<br>Space Systems Design Studio</p>
-  <h3>Electrical engineering internship</h3><p>DEKA Research & Development</p><h2>Résumé</h2><a class="pill" href="images/Xinrong_Zhu_Resume.pdf">View résumé ↗</a><h3>Connect</h3>${contacts}`
+  `<h2>Résumé</h2><a class="pill" href="images/Xinrong_Zhu_Resume.pdf">View résumé ↗</a><h3>Connect</h3>${contacts}`
 ];
 const cover = `<a class="cover" href="#about">
 <span class="label"><small>Engineering &amp; Creative Portfolio</small><b>Xinrong Zhu</b><span>Cornell University | ECE &amp; Robotics</span></span>
@@ -54,7 +49,6 @@ function photo(src,alt,still){
 }
 const mediaLabels = {
   'chipsat-detector-schematic.png':'Circuit schematic showing the microcontroller, LoRa radio, GPS, antenna tuning and power supply',
-  'wireless-water-quality.svg':'Conceptual overview of the optical sensing system',
   'wall-e-front.png':'Front view of the CAD model',
   'wall-e.jpg':'Assembled robot on treads with raised arms',
   'pat-pat.jpg':'Assembled satellite on its stand',
@@ -101,8 +95,7 @@ function spread(id){
     `<small>Outside the lab</small><h1>Hobbies</h1>
      <p>When I’m away from my workbench, I enjoy snowboarding.</p>
      <div class="hobby-print snow">${photo('images/hobbies-snowboarding.png','Xinrong in snowboarding goggles beside a snowy trail sign')}</div>`,
-    `<h2>Crochet & crafting</h2>
-     <p>My crafts range from crocheted toys to 3D-printed designs.</p>
+    `<p>I like making crafts using various materials from cardboard to clay and crochet</p>
      <div class="hobby-print crafts">${photo('images/hobbies-crafting.png','Handmade crafts including a cardboard camera, a crocheted Psyduck, a decorated picture frame and miniature charms')}</div>
      <p>I’m also a big fan of Pokémon.</p>
      <div class="hobby-print pokemon">${photo('images/hobbies-pokemon.png','Xinrong wearing a Snorlax shirt at the Pokémon Café')}</div>`
@@ -124,7 +117,7 @@ function tabs(id){
     const href = target || projects.find(project=>project.section===section)?.id;
     if(!href) return '';
     const selected = (target ? id===target : active?.section===section) ? 'aria-current="true"' : '';
-    const short = ['Research / Professional','Coursework','Personal'][section];
+    const short = ['Research/Professional','Coursework','Personal'][section];
     const text = short ? `<span>${short}<span class="suffix"> Projects</span></span>` : label;
     return `<a class="${color}" href="#${href}" aria-label="${label}" ${selected}>${text}</a>`;
   });
