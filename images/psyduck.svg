@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 266" fill="#ffd457" stroke="#543b2b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+  <title>Psyduck sitting with its feet stretched out</title>
+  <defs>
+    <radialGradient id="down" cx="34%" cy="26%" r="75%">
+      <stop stop-color="#ffe68a"/><stop offset=".65" stop-color="#ffcf44"/><stop offset="1" stop-color="#eea02e"/>
+    </radialGradient>
+    <radialGradient id="bill" cx="45%" cy="25%" r="80%">
+      <stop stop-color="#fff2cc"/><stop offset="1" stop-color="#edc694"/>
+    </radialGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#55311a" stop-opacity=".52"/><stop offset="1" stop-color="#55311a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="129" cy="226" rx="120" ry="39" fill="url(#shade)" stroke="none"/>
+  <!-- Tail and seated body -->
+  <path d="M65 180Q33 166 12 182Q18 211 63 215Z" fill="url(#down)"/>
+  <path d="M74 117C47 135 32 172 43 200C57 238 115 245 157 232C194 221 205 191 184 149Q172 124 154 117Z" fill="url(#down)"/>
+  <path d="M71 145Q111 179 179 146Q173 175 113 169Z" fill="#da8429" opacity=".48" stroke="none"/>
+  <!-- Feet -->
+  <g fill="url(#bill)">
+    <path d="M161 218C159 205 173 185 197 179Q207 175 204 189Q230 175 222 198Q245 193 235 211C224 230 190 247 172 237Q164 233 161 218Z"/>
+    <path d="M111 230C109 208 92 193 71 190Q61 189 66 204Q45 192 49 214Q27 212 40 229C58 252 101 256 109 240Q112 236 111 230Z"/>
+  </g>
+  <path d="M45 230Q77 248 104 234M169 230Q197 240 231 211" fill="none" stroke="#d99d65" stroke-width="5" opacity=".55"/>
+  <!-- Short arms and three fingertips -->
+  <path d="M175 141Q190 147 191 168Q189 183 171 189L172 182L164 186L165 178L158 180Q155 166 167 155" fill="url(#down)"/>
+  <path d="M59 139C42 156 53 187 88 192L85 184L95 187L91 178L100 180Q97 162 79 153" fill="url(#down)"/>
+  <!-- Three feathers -->
+  <path d="M105 45Q88 21 72 19Q66 12 76 11Q94 14 110 37Q102 8 111 5Q118 3 117 17L116 39Q128 11 143 12Q151 16 141 22Q128 28 122 46Z" fill="#43352e"/>
+  <path d="M46 82C52 46 90 31 129 35C171 38 199 62 201 97C204 133 167 154 122 155C73 157 35 131 46 82Z" fill="url(#down)"/>
+  <path d="M68 65Q82 48 105 47" stroke="#fff1a2" stroke-width="6" fill="none"/>
+  <!-- Eyes -->
+  <g fill="#fffdf4" stroke-width="3">
+    <ellipse cx="96" cy="92" rx="22" ry="20"/>
+    <ellipse cx="177" cy="88" rx="16" ry="18"/>
+  </g>
+  <g fill="#392f2b" stroke="none"><circle cx="101" cy="93" r="3.2"/><circle cx="180" cy="89" r="3"/></g>
+  <!-- Bill -->
+  <path d="M106 119Q120 100 142 102Q158 102 170 112C189 119 216 125 207 140Q199 156 157 160C123 163 93 155 92 140Q91 129 106 119Z" fill="url(#bill)"/>
+  <path d="M95 141Q132 161 204 138" stroke="#aa7750" stroke-width="2.3" fill="none"/>
+  <path d="M136 116l-3 3M156 115l4 2" stroke-width="2.5"/>
+</svg>

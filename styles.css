@@ -109,23 +109,15 @@ dialog form{text-align:right}
 dialog button{border:none;background:transparent;padding:8px}
 /* Objects around the desk */
 .desk{position:fixed;inset:95px 0 0;overflow:hidden;pointer-events:none}
-.desk .cutout{box-shadow:none;filter:drop-shadow(2px 6px 7px #43290840)}
+.desk .object.cutout{box-shadow:none;filter:drop-shadow(2px 6px 7px #43290840)}
 .cutout img{width:100%}
 .desk .object{position:absolute;box-shadow:2px 6px 9px #43290835;pointer-events:auto;transition:translate .25s}
 .desk .object:hover{translate:0 -4px}
-.desk .snapshot{
- max-width:14vw;background:#fffdf6;padding:9px 9px 6px;
- box-shadow:0 1px 2px #482a183b,2px 6px 10px #482a1833;
-}
-.snapshot span{display:block;aspect-ratio:1;overflow:hidden;position:relative}
-.snapshot img{position:absolute;width:225%;left:-33%;top:-164%}
-.snapshot em{margin-top:6px;font-size:clamp(15px,1.5vw,22px)}
-.snapshot:before{
- content:"";position:absolute;z-index:1;top:-9px;left:23%;width:54%;height:21px;
- transform:rotate(5deg);background:#f7e6bacc;box-shadow:0 1px 2px #3d280b12
-}
+.desk .psyduck{max-width:15vw}
+.desk .object.psyduck{filter:drop-shadow(2px 4px 3px #55341c22);transition:none}
+.desk .psyduck:hover{translate:none}
 @media(max-width:1119px){
- .desk .snapshot{left:-10px!important;max-width:13vw}
+ .desk .psyduck{left:-6px!important;max-width:13vw}
 }
 .board{right:-26px;top:12%;width:190px;height:130px;transform:rotate(24deg);border-radius:9px;border:3px solid #347665;background:radial-gradient(circle,#d9bd7f 3px,#16393b 4px,transparent 5px) 0 5px/14px 14px repeat-x,radial-gradient(circle,#d9bd7f 3px,#16393b 4px,transparent 5px) 0 105px/14px 14px repeat-x,repeating-linear-gradient(45deg,#488b78 0 2px,transparent 2px 10px),#347e70}
 .board i{position:absolute;inset:37px 54px;background:radial-gradient(circle at 10px 10px,#555 3px,transparent 4px),#33383a;box-shadow:0 3px 4px #0007}

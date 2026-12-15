@@ -12,7 +12,7 @@ The optional previews map in projects.js pairs original paths with compressed im
 
 ## Personalize the desk
 
-The Psyduck snapshot uses the existing lamp photo. The maple surface is an AI-generated texture. The other three objects are CSS stand-ins. Set an object's image in desk.js to a relative path such as `images/bearmax.webp` to use a transparent cutout. Set width in pixels, angle in degrees, and left or right plus top or bottom as CSS lengths. Change tooltip and optional href to personalize its shortcut. Check that objects stay at the edges on smaller screens.
+The seated Psyduck illustration lives in images/psyduck.svg and links to the lamp project. The maple surface is an AI-generated texture. The other three objects are CSS stand-ins. Set an object's image in desk.js to a relative path such as `images/bearmax.webp` to use a transparent cutout. Set width in pixels, angle in degrees, and left or right plus top or bottom as CSS lengths. Change tooltip and optional href to personalize its shortcut. Check that objects stay at the edges on smaller screens.
 
 ## Site layout
 
