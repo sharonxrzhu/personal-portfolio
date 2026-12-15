@@ -56,7 +56,7 @@ const mediaLabels = {
   'chipsat-detector-schematic.png':'Circuit schematic showing the microcontroller, LoRa radio, GPS, antenna tuning and power supply',
   'wireless-water-quality.svg':'Conceptual overview of the optical sensing system',
   'wall-e-front.png':'Front view of the CAD model',
-  'wall-e-back.png':'Rear view of the CAD model',
+  'wall-e.jpg':'Assembled robot on treads with raised arms',
   'pat-pat.jpg':'Assembled satellite on its stand',
   'pat-pat-faces.png':'OLED expressions for each interaction state',
   'pat-pat-wiring.png':'Pico 2 W wiring diagram for sensors, motors, display and panels',

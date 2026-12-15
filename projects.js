@@ -189,7 +189,8 @@ const projects = [
     "title": "WALL-E – AI-Powered Interactive Robot",
     "institution": "Cornell ECE 5725 · Ithaca, NY",
     "date": "Fall 2026",
-    "image": "images/wall-e.jpg",
+    "image": "images/wall-e-gif.gif",
+    "still": "images/wall-e.jpg",
     "alt": "WALL-E on treads with raised arms, a camera in its head and a smiling display",
     "tags": [
       "Raspberry Pi 4",
@@ -198,8 +199,8 @@ const projects = [
       "3D printing"
     ],
     "media": [
-      "images/wall-e-front.png",
-      "images/wall-e-back.png"
+      "images/wall-e.jpg",
+      "images/wall-e-front.png"
     ],
     "links": {
       "Project report": "https://sharonxrzhu.github.io/wall-e/",
