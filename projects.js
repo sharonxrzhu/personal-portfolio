@@ -1,3 +1,19 @@
+const previews = {
+  "images/AgXRP.png": "images/preview/AgXRP.jpg",
+  "images/AgXRP.MOV": "images/preview/AgXRP.mp4",
+  "images/MAE3783_robot.png": "images/preview/MAE3783_robot.jpg",
+  "images/babyyoda.png": "images/preview/babyyoda.jpg",
+  "images/deployer.MOV": "images/preview/deployer.mp4",
+  "images/ece2300.MOV": "images/preview/ece2300.mp4",
+  "images/gastly.MOV": "images/preview/gastly.mp4",
+  "images/gastly0.png": "images/preview/gastly0.jpg",
+  "images/gastly1.png": "images/preview/gastly1.jpg",
+  "images/headshot2.png": "images/preview/headshot2.jpg",
+  "images/pokeball.MOV": "images/preview/pokeball.mp4",
+  "images/pokeball0.png": "images/preview/pokeball0.jpg",
+  "images/pokeball1.png": "images/preview/pokeball1.jpg"
+};
+
 const projects = [
   {
     "id": "edna",
@@ -18,7 +34,13 @@ const projects = [
       "images/edna-electronics.png",
       "images/edna-poster.png"
     ],
-    "description": "At Cornell's Collective Embodied Intelligence Lab, I have taken ownership of the mechanical and electrical development of a low-cost, modular environmental DNA (eDNA) sampling system for aquatic environments. I designed and prototyped a motorized spool and Hall-effect depth-tracking mechanism, as well as fluid-handling hardware integrating pumps, flow and turbidity sensors, servo-actuated pinch valves, and a linear actuator. The automated workflow collects water, filters the sample, air-dries the filter, and injects preservation solution. I developed the embedded control system using Arduino prototypes and later worked on ESP32 Bluetooth Low Energy communication for integration with an unmanned surface vehicle. The project was featured at NERC 2026 and received support through Cornell's Dean Archer Undergraduate Research Program."
+    "description": "At Cornell's Collective Embodied Intelligence Lab, I have taken ownership of the mechanical and electrical development of a low-cost, modular environmental DNA (eDNA) sampling system for aquatic environments. I designed and prototyped a motorized spool and Hall-effect depth-tracking mechanism, as well as fluid-handling hardware integrating pumps, flow and turbidity sensors, servo-actuated pinch valves, and a linear actuator. The automated workflow collects water, filters the sample, air-dries the filter, and injects preservation solution. I developed the embedded control system using Arduino prototypes and later worked on ESP32 Bluetooth Low Energy communication for integration with an unmanned surface vehicle. The project was featured at NERC 2026 and received support through Cornell's Dean Archer Undergraduate Research Program.",
+    "institution": "Cornell · Collective Embodied Intelligence Lab"
+  },
+  {
+    "id": "fluorometer",
+    "section": 0,
+    "title": "Custom Chlorophyll Fluorometer"
   },
   {
     "id": "detector",
@@ -37,12 +59,8 @@ const projects = [
       "images/chipsat-detector-photo.jpg",
       "images/chipsat-detector-pcb.jpg"
     ],
-    "description": "As an undergraduate researcher in Cornell's Space Systems Design Studio, I designed a compact handheld detector for receiving and displaying telemetry from ChipSat spacecraft. I developed a custom PCB in Altium Designer integrating an ATmega328P microcontroller, an RFM95W 915 MHz LoRa transceiver, a MAX-M10S GPS receiver, a magnetometer, and an OLED display. I also developed and tested the LoRa ground receiver using the RadioHead library, including reception and display of packet data and radio-signal metrics such as RSSI and SNR. I designed a 3D-printed enclosure to package the electronics into a portable system."
-  },
-  {
-    "id": "fluorometer",
-    "section": 0,
-    "title": "Chlorophyll Fluorometer"
+    "description": "As an undergraduate researcher in Cornell's Space Systems Design Studio, I designed a compact handheld detector for receiving and displaying telemetry from ChipSat spacecraft. I developed a custom PCB in Altium Designer integrating an ATmega328P microcontroller, an RFM95W 915 MHz LoRa transceiver, a MAX-M10S GPS receiver, a magnetometer, and an OLED display. I also developed and tested the LoRa ground receiver using the RadioHead library, including reception and display of packet data and radio-signal metrics such as RSSI and SNR. I designed a 3D-printed enclosure to package the electronics into a portable system.",
+    "institution": "Cornell · Space Systems Design Studio"
   },
   {
     "id": "deployer",
@@ -60,6 +78,16 @@ const projects = [
       "images/deployer.png"
     ],
     "description": "Co-designed and built a 3D-printed deployer mechanism for a chip satellite with a master student researcher, tested by mounting to an RC aircraft. The deployer uses a servo motor to release the satellite with the force of a rubber band. The housing was designed in Fusion 360 with tight tolerances for a secure hold during flight, and a timed release mechanism ensures a clean deployment trajectory. Multiple iterations were printed and tested on the ground before the final RC aircraft flight test."
+  },
+  {
+    "id": "wall-e",
+    "section": 1,
+    "title": "Interactive WALL-E"
+  },
+  {
+    "id": "pat-pat",
+    "section": 1,
+    "title": "Pat Pat Satellite"
   },
   {
     "id": "airxrp",
@@ -80,7 +108,8 @@ const projects = [
       "images/airxrp-box.jpg",
       "images/airxrp-code.jpg"
     ],
-    "description": "During my electrical engineering internship at DEKA Research & Development, I contributed to the AirXRP educational quadrotor platform. I designed a custom PCB shield connecting the XRP controller to a camera, GPS receiver, and flight controller using interfaces such as UART, SPI, and GPIO. I also implemented MicroPython libraries and navigation APIs to simplify student development. When flight tests exposed motor overheating, I traced the issue to excessive derivative gain and vibration in the PID controller, retuned the controller, and improved hardware integration. The platform achieved approximately ten minutes of flight with a two-pound payload, and 35 kits were ordered for use as an educational starter platform."
+    "description": "During my electrical engineering internship at DEKA Research & Development, I contributed to the AirXRP educational quadrotor platform. I designed a custom PCB shield connecting the XRP controller to a camera, GPS receiver, and flight controller using interfaces such as UART, SPI, and GPIO. I also implemented MicroPython libraries and navigation APIs to simplify student development. When flight tests exposed motor overheating, I traced the issue to excessive derivative gain and vibration in the PID controller, retuned the controller, and improved hardware integration. The platform achieved approximately ten minutes of flight with a two-pound payload, and 35 kits were ordered for use as an educational starter platform.",
+    "institution": "DEKA Research & Development"
   },
   {
     "id": "baby-yoda",
@@ -118,21 +147,11 @@ const projects = [
     "description": "Designed and 3D-printed a custom connection clip for the AgXRP robot with proper compliance and tolerance for ease of printing and assembly. Iterated through multiple Fusion 360 designs to achieve the correct snap-fit tolerance, accounting for FDM print shrinkage. The final clip provides reliable Z-section alignment while remaining easy to assemble and disassemble without tools."
   },
   {
-    "id": "wall-e",
-    "section": 1,
-    "title": "WALL-E"
-  },
-  {
-    "id": "pat-pat",
-    "section": 1,
-    "title": "Pat Pat Satellite"
-  },
-  {
     "id": "cube",
     "section": 1,
     "title": "Cube Collecting Robot",
     "image": "images/MAE3783_robot.png",
-    "alt": "Coursework Project",
+    "alt": "Autonomous cube collecting robot",
     "summary": "Designed and built a fully autonomous robot for a head-to-head competition where the goal was to collect more cubes than an opposing robot within 60 seconds.",
     "tags": [
       "Embedded Systems",
@@ -159,7 +178,25 @@ const projects = [
       "images/ece2300.MOV",
       "images/ece2300.jpg"
     ],
-    "description": "Developed a Verilog FPGA embedded system with 50+ hardware modules that interfaces with a LiDAR distance sensor to detect motion, drive a buzzer, and maintain a counter of detections for ECE2300 (Digital Logic and Computer Systems) at Cornell University."
+    "description": "Developed a Verilog FPGA embedded system with 50+ hardware modules that interfaces with a LiDAR distance sensor to detect motion, drive a buzzer, and maintain a counter of detections for ECE2300 (Digital Logic and Computer Systems) at Cornell University.",
+    "institution": "Cornell · ECE 2300"
+  },
+  {
+    "id": "gastly",
+    "section": 2,
+    "title": "Gastly Humidifier",
+    "image": "images/gastly1.png",
+    "alt": "Gastly Humidifier",
+    "summary": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, on a custom sculpted stand made in Blender.",
+    "tags": [
+      "Blender",
+      "3D Printing"
+    ],
+    "media": [
+      "images/gastly.MOV",
+      "images/gastly0.png"
+    ],
+    "description": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, mounted on a custom gas-like stand made with Blender. The Gastly body was sculpted in Blender to capture the ghost's wispy shape, then exported and printed in translucent filament for a glowing effect. An ultrasonic mist module sits inside the base, and two separate push buttons allow independent control of the RGB LED eyes and the mist output."
   },
   {
     "id": "pokeball",
@@ -182,20 +219,13 @@ const projects = [
     "description": "A Poké Ball lamp with a machined aluminum stand using a lathe and mill, and a custom 3D-printed lampshade that turns light on and off via the Poké Ball button. The aluminum base was turned on a lathe to a smooth cylinder, then faced and drilled on the mill to accept the lamp hardware. The Poké Ball shell was modeled in Fusion 360 to closely match the proportions of the original, printed in two halves with a hidden push-button switch wired through the stand to toggle the LED."
   },
   {
-    "id": "gastly",
-    "section": 2,
-    "title": "Gastly Humidifier",
-    "image": "images/gastly1.png",
-    "alt": "Gastly Humidifier",
-    "summary": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, on a custom sculpted stand made in Blender.",
-    "tags": [
-      "Blender",
-      "3D Printing"
-    ],
-    "media": [
-      "images/gastly.MOV",
-      "images/gastly0.png"
-    ],
-    "description": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, mounted on a custom gas-like stand made with Blender. The Gastly body was sculpted in Blender to capture the ghost's wispy shape, then exported and printed in translucent filament for a glowing effect. An ultrasonic mist module sits inside the base, and two separate push buttons allow independent control of the RGB LED eyes and the mist output."
+    "id": "crafts",
+    "title": "Crocheted Crafts",
+    "section": 2
+  },
+  {
+    "id": "creations",
+    "title": "Other Personal Creations",
+    "section": 2
   }
 ];

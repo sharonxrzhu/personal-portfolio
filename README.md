@@ -1,11 +1,25 @@
-# Xinrong Zhu · Engineering portfolio
+# Xinrong Zhu · Engineering & Creative Portfolio
 
-Static HTML, CSS, and JavaScript for [GitHub Pages](https://sharonxrzhu.github.io/personal-portfolio/). Open index.html locally or run `python3 -m http.server 8000` from the repository root. No build step is needed.
+Open index.html locally or run `python3 -m http.server 8000` from this folder. The site uses static files and relative paths for [GitHub Pages](https://sharonxrzhu.github.io/personal-portfolio/). No build step is needed.
 
-## Updating projects
+## Update a project
 
-Edit the array in projects.js. Copy an existing entry and give it a unique lowercase URL id. Use section 0 for research, 1 for robotics and engineering, or 2 for creative projects. Keep projects grouped in reading order. An entry with just id, section, and title displays a coming-soon page.
+In projects.js, copy an entry in the projects array. Give it a unique lowercase id for its URL and place it in reading order. Use section 0 for research, 1 for robotics and engineering, or 2 for creative projects. An entry with just id, section, and title displays a coming-soon spread.
 
-For a complete entry, add image, alt, summary, tags, description, and media. Paths are relative to index.html and case-sensitive. Use the media array for photos and MOV or MP4 demonstrations. The main image only appears once. Each entry automatically appears in the contents, sequential navigation, and grid.
+For a documented project, add image, alt, summary, tags, description, and media. Optional institution and date strings appear under the title. Use the media array for project photos and MOV or MP4 demonstrations. The first photo appears only once. File names are case-sensitive. Add descriptive captions to mediaLabels in binder.js.
 
-Profile and skills text live in script.js. The cover illustration is satellite.svg. Update both index.html and script.js if the résumé path changes.
+The optional previews map in projects.js pairs original paths with compressed images or MP4 copies. The photo dialog and original video links always use the source files. New entries appear automatically in the contents, grid, and page sequence.
+
+## Personalize the desk
+
+The four CSS objects are temporary stand-ins. Set an object's image in desk.js to a relative path such as `images/bearmax.webp` to use a transparent cutout. Set width in pixels, angle in degrees, and left or right plus top or bottom as CSS lengths. Change tooltip and optional href to personalize its shortcut. Check that objects stay at the edges on smaller screens.
+
+## Site layout
+
+- binder.js renders the profile, index, skills, reusable spreads and grid.
+- script.js handles URL navigation, keyboard controls and the photo viewer.
+- motion.js handles dragging and cover and page animations. Reduced motion skips them.
+- styles.css defines the desk, paper, rings, tabs and single-column layout.
+- satellite.svg is the cover illustration. Update both index.html and binder.js if the résumé file moves.
+
+Check the cover, #contents, deep links such as #edna, and #grid after changes. Drag inward from a page edge or use the arrows and folded corners. Long desktop pages scroll independently. Phones use the browser's normal vertical scrolling.

@@ -1,0 +1,91 @@
+const sections = ['Research','Robotics & Engineering','Creative Projects'];
+const pages = ['cover','about',...projects.map(p=>p.id),'skills','closing'];
+const main = document.querySelector('main');
+const dialog = document.querySelector('dialog');
+const binder = document.querySelector('#binder');
+const grid = document.querySelector('#grid');
+const contacts = `<div class="links">
+<a href="mailto:xinrongzhu27@gmail.com">xinrongzhu27@gmail.com</a>
+<a href="https://linkedin.com/in/xinrongzhu">LinkedIn ↗</a>
+<a href="https://github.com/sharonxrzhu">GitHub ↗</a>
+<a href="images/Xinrong_Zhu_Resume.pdf" download>Download résumé ↓</a></div>`;
+const about = `<small>About me · Xinrong Zhu</small><h1>Hi, I’m Xinrong!</h1>
+  <div class="portrait"><img src="images/preview/headshot2.jpg" alt="Xinrong Zhu"></div>
+  <em>Xinrong (shin-rong) Zhu</em>
+  <p>I study Electrical and Computer Engineering at Cornell University, with a minor in Robotics.</p>
+  <p>I love building things that bring electronics, code, and mechanical design together. My research spans aquatic eDNA sampling and ChipSat hardware.</p>
+  <p>Outside the lab, I enjoy crochet, crafting, gaming, snowboarding, break dancing, and Pokémon.</p>
+  ${contacts}`;
+const skills = [
+  `<small>Toolkit</small><h1>Skills</h1>
+  <h3>Programming & hardware design</h3><p>Python, Java, C++, HTML/CSS/JavaScript, Verilog, KiCad, LTSpice</p>
+  <h3>CAD & fabrication</h3><p>Fusion 360, 3D printing, CNC (lathe, mill, drill press), soldering, AutoCAD</p>
+  <h3>Lab & tools</h3><p>Oscilloscope, multimeter, power supplies, Microsoft Office, Git/GitHub, VS Code</p>
+  <h3>Languages</h3>English (native), Chinese (native)`,
+  `<small>Cornell University</small><h2>Education & experience</h2>
+  <p>Electrical and Computer Engineering · Minor in Robotics</p>
+  <h3>Research</h3><p>Collective Embodied Intelligence Lab<br>Space Systems Design Studio</p>
+  <h3>Electrical engineering internship</h3><p>DEKA Research & Development</p><h2>Résumé</h2><a class="pill" href="images/Xinrong_Zhu_Resume.pdf">View résumé ↗</a><h3>Connect</h3>${contacts}`
+];
+const cover = `<a class="cover" href="#about">
+<span class="label"><small>Engineering &amp; Creative Portfolio</small><b>Xinrong Zhu</b><span>Cornell University | ECE &amp; Robotics</span></span>
+<span class="art"><img src="satellite.svg" alt=""><i>✦</i><i>✧</i><i>✦</i></span>
+<span class="pill">Open binder &nbsp; →</span></a>`;
+const number = n=>String(n).padStart(2,'0');
+const folio = id=>number(2*pages.indexOf(id)-1);
+function group(section, cards=false){
+  const items = projects.filter(p=>p.section===section).map(p=>{
+    const preview = cards ? (p.image ? `<img loading="lazy" src="${previews[p.image]||p.image}" alt="${p.alt}">` : '<strong>Coming soon</strong>') : '';
+    return `<a href="#${p.id}">${preview}<span>${p.title}</span><small>${folio(p.id)}</small></a>`;
+  });
+  return `<h3 class="category cat${section}">${sections[section]}</h3><div class="${cards?'cards':'list'}">${items.join('')}</div>`;
+}
+function photo(src,alt){
+  return `<button class="photo" aria-label="Enlarge ${alt}"><img loading="lazy" data-original="${src}" src="${previews[src]||src}" alt="${alt}"></button>`;
+}
+const mediaLabels = {
+  'edna-overview.png':'System overview',
+  'edna-electronics.png':'Sampler electronics',
+  'edna-poster.png':'Research poster',
+  'chipsat-detector-pcb.jpg':'Detector printed circuit board',
+  'airxrp-pcb.jpg':'Controller interface board',
+  'airxrp-box.jpg':'AirXRP kit',
+  'airxrp-code.jpg':'Navigation code',
+  'pokeball1.png':'Lamp detail',
+  'pokeball2.JPG':'Lamp and stand',
+  'gastly0.png':'Humidifier detail'
+};
+function project(p){
+  const heading = `<small>${sections[p.section]}</small><h1>${p.title}</h1><div class="affiliation">${[p.institution,p.date].filter(Boolean).join(' · ')}</div>`;
+  if(!p.image) return [heading+'<em>Project details coming soon.</em>', '<h2>Explore more</h2>'+group(p.section)];
+  const media = p.media.filter(src=>src!==p.image).map(src=>
+    /\.(mov|mp4)$/i.test(src) ? `<div><video controls playsinline preload="none" poster="${previews[p.image]||p.image}" src="${previews[src]||src}" aria-label="${p.title} demonstration"></video><a href="${src}">Open original video ↗</a></div>` :
+    photo(src,p.title+' · '+(mediaLabels[src.split('/').pop()]||'Additional photograph'))
+  );
+  return [
+    heading+photo(p.image,p.alt)+`<p>${p.summary}</p><div class="tags">${p.tags.map(t=>'<span>'+t+'</span>').join('')}</div>`,
+    `<small>Design & development</small><h2>My contributions</h2><p>${p.description.replaceAll('\n','<br>')}</p><div class="media">${media.join('')}</div>`
+  ];
+}
+function spread(id){
+  if(id==='about') return [about,`<div class="index"><h2>Contents</h2>
+    ${sections.map((_,i)=>group(i)).join('')}
+    <a class="category cat3" href="#skills">Skills & résumé <small>${folio('skills')}</small></a></div>`];
+  if(id==='skills') return skills;
+  if(id==='closing') return [
+    '<small>End of portfolio</small><h1>Thanks for visiting!</h1><img class="sign" src="satellite.svg" alt=""><em>Xinrong Zhu</em>',
+    '<h2>Get in touch</h2>'+contacts+'<h3><a href="#contents">Back to contents →</a></h3><a class="pill" href="#cover">Close binder</a>'
+  ];
+  return project(projects.find(p=>p.id===id));
+}
+function tabs(id){
+  const targets = [...sections.map((_,i)=>projects.find(p=>p.section===i).id),'skills'];
+  const section = projects.find(p=>p.id===id)?.section;
+  return '<nav class="tabs" aria-label="Sections">'+['Research','Robotics','Creative','Skills'].map((name,i)=>
+    `<a class="cat${i}" href="#${targets[i]}" aria-label="${sections[i]||'Skills & résumé'}" ${(targets[i]===id||section===i)?'aria-current="true"':''}>${name}</a>`).join('')+'</nav>';
+}
+function arrow(index,direction,corner=false){
+  const dest = pages[index+direction];
+  const name = direction===1?'Next':'Previous';
+  return dest ? `<a class="${corner?'corner':''}" href="#${dest}" aria-label="${name} page">${corner?'':direction===1?'→':'←'}</a>` : '<span></span>';
+}
