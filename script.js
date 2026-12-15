@@ -89,14 +89,12 @@ function render(event){
 
 }
 main.addEventListener('click',e=>{
-  const collage=e.target.closest('.portrait')?.querySelector('.collage');
-  const photo=e.target.closest('.photo')?.querySelector('img');
-  if(!collage && !photo) return;
-  const preview=(collage || photo).cloneNode(true);
-  if(photo){
-    preview.loading='eager';
-    preview.src=photo.dataset.original;
-  }
+  const photo=e.target.closest('.portrait button, .photo')?.querySelector('img');
+  if(!photo) return;
+  const preview=photo.cloneNode();
+  preview.loading='eager';
+  preview.src=photo.dataset.original || photo.src;
+  preview.alt=photo.alt.replace(/^Enlarge /,'');
   dialog.lastElementChild.replaceWith(preview);
   dialog.showModal();
 });

@@ -93,8 +93,8 @@ h2{font-size:clamp(26px,3cqw,36px)}
 h3{font-size:17px;margin:24px 0 7px}
 p{margin:10px 0 18px}
 em{display:block;font:italic 22px var(--font);transform:rotate(-2deg);text-align:center}
-.portrait,.photo{position:relative;display:block;background:white;border:7px solid white;padding:0;box-shadow:1px 3px 9px #39281330;width:100%;margin:25px auto 18px}
-.portrait{width:96%;transform:rotate(-1.5deg);cursor:zoom-in}
+.photo{position:relative;display:block;background:white;border:7px solid white;padding:0;box-shadow:1px 3px 9px #39281330;width:100%;margin:25px auto 18px}
+.portrait{position:relative;width:100%;aspect-ratio:1.58;margin:22px auto 18px;container-type:inline-size}
 
 .photo{cursor:zoom-in}
 .photo img,video{display:block;width:100%;max-height:310px;object-fit:contain}
@@ -178,7 +178,7 @@ article+article,.right.leaf{transform-origin:left}
  .paper .compact>.photo,.paper .compact .portrait{float:left;width:38%;margin:10px 18px 8px 0}
  .compact .media{display:flex;justify-content:center}
  .compact .media>*{max-width:40%;min-width:0}
- .paper .compact .portrait{width:36%;margin-top:4px}
+ .paper .compact .portrait{width:min(36%,40svh);margin-top:4px}
  .paper .compact .media video{height:15svh}
  .paper .compact .media .photo img{height:12svh}
  .paper .compact .links a:first-child{flex-basis:auto}
@@ -202,15 +202,22 @@ article+article .folio{left:auto;right:55px}
 .leaf:after,.under:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#452f1714,transparent 26%,#452f1712 72%,transparent);pointer-events:none}
 .leaf:after{animation:bend .72s ease both}
 @keyframes bend{0%,100%{opacity:0}45%{opacity:1;box-shadow:10px 2px 26px #3d301e44;border-radius:0 15% 12% 0}}
-/* Keep the four original cutouts in the same arrangement at either size. */
-.collage{position:relative;display:block;aspect-ratio:1220/636;background:white}
-.collage img{position:absolute;bottom:0;height:auto;max-height:none}
-.collage .suit{left:26%;width:49%}
-.collage .costume{right:0;width:24%}
-.collage .hat{left:1%;width:23%;bottom:44%}
-.collage .sunglasses{left:2%;width:22%}
-dialog .collage{width:min(calc(95vw - 24px),calc(190svh - 210px),1220px)}
-.portrait:after{content:"";position:absolute;top:-15px;left:22%;width:56%;height:24px;background:#f5e5b9c9;transform:rotate(6deg)}
+/* Separate prints on the About Me paper. */
+.portrait button{
+ position:absolute;padding:1cqw 1cqw 2cqw;border:0;background:#fffefa;
+ box-shadow:0 1px 2px #39281326,1px 4px 8px #39281329;
+ transform:rotate(var(--tilt));cursor:zoom-in
+}
+.portrait img{display:block;width:100%;height:100%;object-fit:contain;background:var(--backdrop)}
+.portrait button:after{
+ content:"";position:absolute;top:-1.6cqw;left:24%;width:52%;height:3.7cqw;
+ transform:rotate(var(--tape));background:#f3dfabc9;
+ clip-path:polygon(0 0,100% 0,98% 25%,100% 52%,98% 73%,100% 100%,0 100%,2% 66%,0 38%,2% 17%)
+}
+.portrait .suit{left:26%;top:9%;width:46%;height:81%;--tilt:-2deg;--tape:5deg;--backdrop:#e4eef5}
+.portrait .hat{left:2%;top:2%;width:21%;height:45%;--tilt:-7deg;--tape:-6deg;--backdrop:#f2e9df}
+.portrait .sunglasses{left:1%;top:56%;width:23%;height:41%;--tilt:5deg;--tape:-10deg;--backdrop:#e2eee8}
+.portrait .costume{right:0;top:22%;width:25%;height:62%;--tilt:6deg;--tape:4deg;--backdrop:#f2ebf6}
 article:has(.portrait),article:has(.sign){
  background-image:linear-gradient(#6597b514 1px,transparent 1px),linear-gradient(90deg,#6597b514 1px,transparent 1px);
  background-size:22px 22px
