@@ -1,4 +1,4 @@
-const sections = ['Research Projects','Personal Projects'];
+const sections = ['Research / Professional Projects','Coursework Projects','Personal Projects'];
 const pages = ['cover','about',...projects.map(p=>p.id),'hobbies','skills','closing'];
 const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
@@ -121,7 +121,9 @@ function tabs(id){
     const href = target || projects.find(project=>project.section===section)?.id;
     if(!href) return '';
     const selected = (target ? id===target : active?.section===section) ? 'aria-current="true"' : '';
-    return `<a class="${color}" href="#${href}" ${selected}>${label}</a>`;
+    const short = ['Research / Professional','Coursework','Personal'][section];
+    const text = short ? `<span>${short}<span class="suffix"> Projects</span></span>` : label;
+    return `<a class="${color}" href="#${href}" aria-label="${label}" ${selected}>${text}</a>`;
   });
   const side = projects.map(project=>{
     const selected = project===active ? 'aria-current="page"' : '';
