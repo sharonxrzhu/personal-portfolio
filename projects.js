@@ -1,8 +1,4 @@
 const previews = {
-  "images/AgXRP.png": "images/preview/AgXRP.jpg",
-  "images/AgXRP.MOV": "images/preview/AgXRP.mp4",
-  "images/MAE3783_robot.png": "images/preview/MAE3783_robot.jpg",
-  "images/babyyoda.png": "images/preview/babyyoda.jpg",
   "images/deployer.MOV": "images/preview/deployer.mp4",
   "images/ece2300.MOV": "images/preview/ece2300.mp4",
   "images/gastly.MOV": "images/preview/gastly.mp4",
@@ -87,45 +83,55 @@ const projects = [
     "description": "Co-designed and built a 3D-printed deployer mechanism for a chip satellite with a master student researcher, tested by mounting to an RC aircraft. The deployer uses a servo motor to release the satellite with the force of a rubber band. The housing was designed in Fusion 360 with tight tolerances for a secure hold during flight, and a timed release mechanism ensures a clean deployment trajectory. Multiple iterations were printed and tested on the ground before the final RC aircraft flight test."
   },
   {
-    "id": "gastly",
-    "tab": "Gastly",
-    "tabLabel": "Gastly Humidifier",
+    "id": "airxrp",
+    "tab": "AirXRP",
+    "tabLabel": "AirXRP Drone",
     "section": 1,
-    "title": "Gastly Humidifier",
-    "image": "images/gastly1.png",
-    "alt": "Gastly Humidifier",
-    "summary": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, on a custom sculpted stand made in Blender.",
+    "title": "AirXRP Educational Drone",
+    "image": "images/airxrp-drone.jpg",
+    "alt": "AirXRP quadrotor drone outdoors",
+    "summary": "Built an educational quadrotor platform at DEKA, including a custom interface PCB, MicroPython navigation APIs, and PID flight-control debugging.",
     "tags": [
-      "Blender",
-      "3D Printing"
+      "PCB Design",
+      "MicroPython",
+      "PID Control",
+      "Drones"
     ],
     "media": [
-      "images/gastly.MOV",
-      "images/gastly0.png"
+      "images/airxrp-drone.jpg",
+      "images/airxrp-pcb.jpg",
+      "images/airxrp-box.jpg",
+      "images/airxrp-code.jpg"
     ],
-    "description": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, mounted on a custom gas-like stand made with Blender. The Gastly body was sculpted in Blender to capture the ghost's wispy shape, then exported and printed in translucent filament for a glowing effect. An ultrasonic mist module sits inside the base, and two separate push buttons allow independent control of the RGB LED eyes and the mist output."
+    "description": "During my electrical engineering internship at DEKA Research & Development, I contributed to the AirXRP educational quadrotor platform. I designed a custom PCB shield connecting the XRP controller to a camera, GPS receiver, and flight controller using interfaces such as UART, SPI, and GPIO. I also implemented MicroPython libraries and navigation APIs to simplify student development. When flight tests exposed motor overheating, I traced the issue to excessive derivative gain and vibration in the PID controller, retuned the controller, and improved hardware integration. The platform achieved approximately ten minutes of flight with a two-pound payload, and 35 kits were ordered for use as an educational starter platform.",
+    "institution": "DEKA Research & Development"
   },
   {
-    "id": "pokeball",
-    "tab": "Pokéball",
-    "tabLabel": "Pokéball Lamp",
+    "id": "pat-pat",
+    "tab": "Pat Pat",
+    "tabLabel": "Pat Pat Satellite",
     "section": 1,
-    "title": "Pokeball Lamp",
-    "image": "images/pokeball0.png",
-    "alt": "Pokeball Lamp",
-    "summary": "A Poké Ball lamp with a machined aluminum stand (lathe & mill) and a custom 3D-printed shade that toggles on/off via the Poké Ball button.",
+    "title": "Pat Pat Satellite – Interactive CubeSat Robot",
+    "institution": "Cornell ECE 4760 · Ithaca, NY",
+    "date": "Fall 2026",
+    "image": "images/pat-pat.jpg",
+    "alt": "Pat Pat Satellite on its stand with an OLED face and two solar panel wings",
+    "summary": "Our desktop CubeSat robot uses a reaction wheel to turn toward a light source and tilts its solar panels to track the light. A pat on its head changes the expression on its OLED face.",
     "tags": [
-      "Machining",
-      "Fusion 360",
-      "3D Printing"
+      "RP2350",
+      "Embedded C",
+      "Capacitive touch",
+      "OLED"
     ],
+    "description": "I designed and assembled the protoboard, wired the satellite, and tested each component as I connected it. I also adjusted the CAD models to fit the flywheel screws and mount a capacitive touch sensor behind the plastic faceplate.\nI wrote the embedded C firmware for touch sensing and drew the expressions on the OLED. The firmware filters brief changes in the sensor signal so a single pat registers once.\nEach pat triggers a random expression. Pat the robot too many times and it gets angry.",
     "media": [
-      "images/pokeball.MOV",
-      "images/pokeball0.png",
-      "images/pokeball1.png",
-      "images/pokeball2.JPG"
+      "images/pat-pat-faces.png",
+      "images/pat-pat-wiring.png"
     ],
-    "description": "A Poké Ball lamp with a machined aluminum stand using a lathe and mill, and a custom 3D-printed lampshade that turns light on and off via the Poké Ball button. The aluminum base was turned on a lathe to a smooth cylinder, then faced and drilled on the mill to accept the lamp hardware. The Poké Ball shell was modeled in Fusion 360 to closely match the proportions of the original, printed in two halves with a hidden push-button switch wired through the stand to toggle the LED."
+    "links": {
+      "Report & simulator": "https://ashee-b-bansaal.github.io/pat-pat-satellite-report/",
+      "GitHub": "https://github.com/sharonxrzhu/pat_pat_satellite"
+    }
   },
   {
     "id": "wall-e",
@@ -156,113 +162,6 @@ const projects = [
     }
   },
   {
-    "id": "pat-pat",
-    "tab": "Pat Pat",
-    "tabLabel": "Pat Pat Satellite",
-    "section": 1,
-    "title": "Pat Pat Satellite – Interactive CubeSat Robot",
-    "institution": "Cornell ECE 4760 · Ithaca, NY",
-    "date": "Fall 2026",
-    "image": "images/pat-pat.jpg",
-    "alt": "Pat Pat Satellite on its stand with an OLED face and two solar panel wings",
-    "summary": "Our desktop CubeSat robot uses a reaction wheel to turn toward a light source and tilts its solar panels to track the light. A pat on its head changes the expression on its OLED face.",
-    "tags": [
-      "RP2350",
-      "Embedded C",
-      "Capacitive touch",
-      "OLED"
-    ],
-    "description": "I designed and assembled the protoboard, wired the satellite, and tested each component as I connected it. I also adjusted the CAD models to fit the flywheel screws and mount a capacitive touch sensor behind the plastic faceplate.\nI wrote the embedded C firmware for touch sensing and drew the expressions on the OLED. The firmware filters brief changes in the sensor signal so a single pat registers once.\nEach pat triggers a random expression. Pat the robot too many times and it gets angry.",
-    "media": [
-      "images/pat-pat-faces.png",
-      "images/pat-pat-wiring.png"
-    ],
-    "links": {
-      "Report & simulator": "https://ashee-b-bansaal.github.io/pat-pat-satellite-report/",
-      "GitHub": "https://github.com/sharonxrzhu/pat_pat_satellite"
-    }
-  },
-  {
-    "id": "airxrp",
-    "tab": "AirXRP",
-    "tabLabel": "AirXRP Drone",
-    "section": 1,
-    "title": "AirXRP Educational Drone",
-    "image": "images/airxrp-drone.jpg",
-    "alt": "AirXRP quadrotor drone outdoors",
-    "summary": "Built an educational quadrotor platform at DEKA, including a custom interface PCB, MicroPython navigation APIs, and PID flight-control debugging.",
-    "tags": [
-      "PCB Design",
-      "MicroPython",
-      "PID Control",
-      "Drones"
-    ],
-    "media": [
-      "images/airxrp-drone.jpg",
-      "images/airxrp-pcb.jpg",
-      "images/airxrp-box.jpg",
-      "images/airxrp-code.jpg"
-    ],
-    "description": "During my electrical engineering internship at DEKA Research & Development, I contributed to the AirXRP educational quadrotor platform. I designed a custom PCB shield connecting the XRP controller to a camera, GPS receiver, and flight controller using interfaces such as UART, SPI, and GPIO. I also implemented MicroPython libraries and navigation APIs to simplify student development. When flight tests exposed motor overheating, I traced the issue to excessive derivative gain and vibration in the PID controller, retuned the controller, and improved hardware integration. The platform achieved approximately ten minutes of flight with a two-pound payload, and 35 kits were ordered for use as an educational starter platform.",
-    "institution": "DEKA Research & Development"
-  },
-  {
-    "id": "baby-yoda",
-    "tab": "Baby Yoda",
-    "section": 1,
-    "title": "Baby Yoda Electrical System",
-    "image": "images/babyyoda.png",
-    "alt": "Baby Yoda Electrical System",
-    "summary": "Enhanced Baby Yoda robot electrical system with ESP32, Arduino, and Dynamixel actuators with a custom perfboard and regulated power system.",
-    "tags": [
-      "Power",
-      "Perfboard",
-      "Esp32",
-      "Arduino"
-    ],
-    "media": [
-      "images/babyyoda.png"
-    ],
-    "description": "Enhanced Baby Yoda robot electrical system with esp32, arduino, and Dynamixel actuators with a custom perfboard and regulated power system. Designed and soldered a custom perfboard to consolidate wiring, integrated a regulated 5V/12V power distribution system, and programmed the ESP32 to coordinate servo control with the Arduino for synchronized head and ear movements."
-  },
-  {
-    "id": "agxrp",
-    "tab": "AgXRP",
-    "tabLabel": "AgXRP Clip",
-    "section": 1,
-    "title": "AgXRP z-section connection",
-    "image": "images/AgXRP.png",
-    "alt": "AgXRP z-section connection",
-    "summary": "Designed and 3D-printed a custom connection clip for the AgXRP robot with proper compliance and tolerance for ease of printing and assembly.",
-    "tags": [
-      "3D printing",
-      "Fusion 360"
-    ],
-    "media": [
-      "images/AgXRP.MOV",
-      "images/AgXRP.png"
-    ],
-    "description": "Designed and 3D-printed a custom connection clip for the AgXRP robot with proper compliance and tolerance for ease of printing and assembly. Iterated through multiple Fusion 360 designs to achieve the correct snap-fit tolerance, accounting for FDM print shrinkage. The final clip provides reliable Z-section alignment while remaining easy to assemble and disassemble without tools."
-  },
-  {
-    "id": "cube",
-    "tab": "Cube Robot",
-    "section": 1,
-    "title": "Cube Collecting Robot",
-    "image": "images/MAE3783_robot.png",
-    "alt": "Autonomous cube collecting robot",
-    "summary": "Designed and built a fully autonomous robot for a head-to-head competition where the goal was to collect more cubes than an opposing robot within 60 seconds.",
-    "tags": [
-      "Embedded Systems",
-      "C",
-      "Circuit Design"
-    ],
-    "media": [
-      "images/MAE3783_robot.png"
-    ],
-    "description": "I worked on a team a three to design and build a fully autonomous robot for a head-to-head competition where the goal was to collect more cubes than an opposing robot within 60 seconds. The robot operated entirely independently using an Arduino Uno, with no human control after the match began. \n              \n              In my group, I wrote the software and plan out basic circuitry of the sensors for integration within the full robot system. \n              \n              On the mechanical side, we designed arms that gathers cubes within the robot that deploys at the start by driving the robot back and forth. \n              \n              On the electrical side, the robot used H-bridges to drive the servos of the drivetrain, sensors (including color and QTI sensors) to navigate the arena, avoid leaving the field. \n\n              On the software side, I programmed the robot in low-level C using direct register manipulation rather than standard Arduino libraries. Our software drives the robot forward and backward to deploy the arms, then uses sensor feedback to loop in a circle on the field, collect as many cubes as possible, while avoiding leaving the arena. \n\n              The final system successfully integrated mechanical design, electronics, and embedded programming into a reliable autonomous robot. \n\n              This project strengthened my skills in embedded systems, hardware-software integration, and designing under real-world constraints such as limited power, budget, and time."
-  },
-  {
     "id": "fpga",
     "tab": "FPGA",
     "tabLabel": "FPGA Monitor",
@@ -283,16 +182,44 @@ const projects = [
     "institution": "Cornell · ECE 2300"
   },
   {
-    "id": "crafts",
-    "tab": "Crochet",
-    "tabLabel": "Crocheted Crafts",
-    "title": "Crocheted Crafts",
-    "section": 1
+    "id": "pokeball",
+    "tab": "Pokéball",
+    "tabLabel": "Pokéball Lamp",
+    "section": 1,
+    "title": "Pokeball Lamp",
+    "image": "images/pokeball0.png",
+    "alt": "Pokeball Lamp",
+    "summary": "A Poké Ball lamp with a machined aluminum stand (lathe & mill) and a custom 3D-printed shade that toggles on/off via the Poké Ball button.",
+    "tags": [
+      "Machining",
+      "Fusion 360",
+      "3D Printing"
+    ],
+    "media": [
+      "images/pokeball.MOV",
+      "images/pokeball0.png",
+      "images/pokeball1.png",
+      "images/pokeball2.JPG"
+    ],
+    "description": "A Poké Ball lamp with a machined aluminum stand using a lathe and mill, and a custom 3D-printed lampshade that turns light on and off via the Poké Ball button. The aluminum base was turned on a lathe to a smooth cylinder, then faced and drilled on the mill to accept the lamp hardware. The Poké Ball shell was modeled in Fusion 360 to closely match the proportions of the original, printed in two halves with a hidden push-button switch wired through the stand to toggle the LED."
   },
   {
-    "id": "creations",
-    "tab": "More builds",
-    "title": "Other Personal Creations",
-    "section": 1
+    "id": "gastly",
+    "tab": "Gastly",
+    "tabLabel": "Gastly Humidifier",
+    "section": 1,
+    "title": "Gastly Humidifier",
+    "image": "images/gastly1.png",
+    "alt": "Gastly Humidifier",
+    "summary": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, on a custom sculpted stand made in Blender.",
+    "tags": [
+      "Blender",
+      "3D Printing"
+    ],
+    "media": [
+      "images/gastly.MOV",
+      "images/gastly0.png"
+    ],
+    "description": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, mounted on a custom gas-like stand made with Blender. The Gastly body was sculpted in Blender to capture the ghost's wispy shape, then exported and printed in translucent filament for a glowing effect. An ultrasonic mist module sits inside the base, and two separate push buttons allow independent control of the RGB LED eyes and the mist output."
   }
 ];
