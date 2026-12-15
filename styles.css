@@ -363,9 +363,10 @@ main:has(.stage){padding-top:50px;padding-inline:clamp(22px,4vw,70px) 118px}
 }
 
 .hobbies{--color:#f3c5af}
-.hobby-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.hobby-photos a{font-weight:600;font-size:14px}
-.hobby-photos img{display:block;width:100%;height:min(32svh,280px);object-fit:contain;background:white;border:5px solid white;box-shadow:1px 3px 8px #39281330;margin-bottom:12px}
+.craft-photo{padding-top:8px}
+.craft-photo .photo{transform:rotate(-1.5deg)}
+.craft-photo .photo img{height:auto;aspect-ratio:1630/914}
+.craft-photo .photo:first-of-type:before{height:2.2cqw;top:-2cqw}
 @media(min-width:821px) and (min-height:481px){
  .open .tabs{right:16px;width:calc(50% - 30px)}
  .open .tabs a{font-size:clamp(12px,1.13cqw,14px)}

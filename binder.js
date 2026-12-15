@@ -99,17 +99,14 @@ function spread(id){
     <a class="category cat3" href="#skills">Skills & résumé <small>${folio('skills')}</small></a></div>`];
   if(id==='hobbies') return [
     `<small>Outside the lab</small><h1>Hobbies</h1>
-     <h3>Crochet & crafting</h3>
-     <p>I like making things by hand, from crocheted crafts to 3D-printed designs.</p>
      <h3>Snowboarding & break dancing</h3>
      <p>When I’m away from my workbench, I enjoy snowboarding and break dancing.</p>
      <h3>Gaming & Pokémon</h3>
-     <p>I built a lamp that switches on when you press the Poké Ball button and a Gastly humidifier that makes its own mist.</p>`,
-    `<small>From my workbench</small><h2>Pokémon-inspired builds</h2>
-     <div class="hobby-photos">${['gastly','pokeball'].map(key=>{
-       const item=projects.find(project=>project.id===key);
-       return `<a href="#${key}"><img src="${previews[item.image]||item.image}" alt="${item.alt}">${item.title} →</a>`;
-     }).join('')}</div>`
+     <p>I also enjoy gaming and Pokémon.</p>
+     <h3>Making things by hand</h3>
+     <p>My crafts range from crocheted toys to 3D-printed designs.</p>`,
+    `<h2>Crochet & crafting</h2>
+     <div class="craft-photo">${photo('images/hobbies-crafting.png','Handmade crafts including a cardboard camera, a crocheted Psyduck, a decorated picture frame and miniature charms')}</div>`
   ];
   if(id==='skills') return skills;
   if(id==='closing') return [
