@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 235">
+<defs>
+<pattern id="cells" width="17" height="20" patternUnits="userSpaceOnUse"><rect width="17" height="20" fill="#315781"/><rect x="1" y="1" width="15" height="18" rx="2" fill="#456f9f" stroke="#a6d2ee" stroke-width="1"/><path d="M8 1v18" stroke="#709cc5"/></pattern>
+<g id="sat" stroke="#203955" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M47 115h225v10H47z" fill="#efac49"/>
+<path d="M25 86h76v68H25zM219 86h76v68h-76z" fill="#fff8e5"/>
+<path d="M29 90h68v60H29zM223 90h68v60h-68z" fill="url(#cells)" stroke-width="1"/>
+<path d="M149 80V50h22v30" fill="#95a7b7"/>
+<path d="M122 35q38 67 76 0z" fill="#fff9e7"/>
+<path d="M135 35l25-17 25 17M160 35V18" fill="none"/>
+<circle cx="160" cy="16" r="5" fill="#ffac59"/>
+<rect x="115" y="75" width="90" height="90" rx="7" fill="#ffcc69"/>
+<path d="M115 95h90m-78-19v88m66-88v88M115 147h90" fill="none"/>
+<rect x="136" y="103" width="48" height="35" rx="4" fill="#fff9e7"/>
+<circle cx="149" cy="120" r="7" fill="#e67d54"/>
+<path d="M166 115h9m-9 9h9M139 165l-8 29m50-29 8 29"/>
+<path d="M146 165h28v14l8 11h-44l8-11z" fill="#819db6"/>
+<path d="M153 199l-2 12m16-12 2 12m-9-10v22" stroke="#ea9947"/>
+</g></defs>
+<filter id="edge" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="6"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 .97 0 0 0 1 0"/></filter>
+<g transform="rotate(0 160 120)"><use href="#sat" filter="url(#edge)"/><use href="#sat"/></g>
+</svg>
