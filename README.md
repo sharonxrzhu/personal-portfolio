@@ -1,4 +1,4 @@
-# Xinrong Zhu · Engineering & Creative Portfolio
+# Xinrong's Engineering & Creative Portfolio
 
 Open index.html locally or run `python3 -m http.server 8000` from this folder. The site uses static files and relative paths for [GitHub Pages](https://sharonxrzhu.github.io/personal-portfolio/). No build step is needed.
 
