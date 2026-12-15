@@ -85,7 +85,7 @@ function tabs(id){
     `<a class="cat${i}" href="#${targets[i]}" aria-label="${sections[i]||'Skills & résumé'}" ${(targets[i]===id||section===i)?'aria-current="true"':''}>${name}</a>`).join('')+'</nav>';
 }
 function arrow(index,direction,corner=false){
-  const dest = pages[index+direction];
+  const dest = destination(index,direction);
   const name = direction===1?'Next':'Previous';
-  return dest ? `<a class="${corner?'corner':''}" href="#${dest}" aria-label="${name} page">${corner?'':direction===1?'→':'←'}</a>` : '<span></span>';
+  return dest ? `<a class="${corner?'corner '+name.toLowerCase():''}" href="#${dest}" aria-label="${name} page">${corner?'':direction===1?'→':'←'}</a>` : '<span></span>';
 }

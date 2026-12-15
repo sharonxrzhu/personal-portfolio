@@ -22,4 +22,4 @@ The four CSS objects are temporary stand-ins. Set an object's image in desk.js t
 - styles.css defines the desk, paper, rings, tabs and single-column layout.
 - satellite.svg is the cover illustration. Update both index.html and binder.js if the résumé file moves.
 
-Check the cover, #contents, deep links such as #edna, and #grid after changes. Drag inward from a page edge or use the arrows and folded corners. Long desktop pages scroll independently. Phones use the browser's normal vertical scrolling.
+Check the cover, #contents, deep links such as #edna, and #grid after changes. Drag inward from a page edge or use the arrows and folded corners. The binder reserves room for the bottom controls. Long content scrolls inside the paper. Phones show one numbered page per turn, with #contents and #edna/2 as examples of right-hand page links.

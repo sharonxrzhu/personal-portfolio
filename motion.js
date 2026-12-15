@@ -20,7 +20,7 @@ function transition(old,rect,from,to){
     if(!opening){
       book.style.visibility='hidden';
       spread.inert=true;
-      Object.assign(spread.style,{position:'fixed',top:open.top+'px',left:open.left+'px',width:open.width+'px',zIndex:5});
+      Object.assign(spread.style,{position:'fixed',top:open.top+'px',left:open.left+'px',width:open.width+'px',height:open.height+'px',zIndex:5});
       main.append(spread);
     }
     const options={...timing,direction:opening?'normal':'reverse'};
@@ -69,7 +69,7 @@ function enableDrag(){
     const page=event.target.closest('.spread:not(.under) article');
     if(!page || event.target.closest('a:not(.corner),button,video')) return;
     const bounds=page.getBoundingClientRect();
-    const direction=page.previousElementSibling?1:-1;
+    const direction=single.matches?(event.clientX>bounds.left+bounds.width/2?1:-1):page.previousElementSibling?1:-1;
     const edge=direction===1?bounds.right-event.clientX:event.clientX-bounds.left;
     if(event.pointerType==='mouse' && edge>52) return;
     drag={page,x:event.clientX,direction,id:event.pointerId,progress:0};
@@ -91,7 +91,8 @@ function enableDrag(){
     const {page,direction,progress}=drag;
     drag=null;
     page.style.transform='';
-    if(event.type==='pointerup' && progress>42 && pages[current+direction]) location.hash=pages[current+direction];
+    const target=destination(current,direction);
+    if(event.type==='pointerup' && progress>42 && target) location.hash=target;
   }
   main.addEventListener('pointerup',finish);
   main.addEventListener('pointercancel',finish);
