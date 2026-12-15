@@ -28,7 +28,6 @@ header,nav,header a,.controls a,.pill,.links,.tags{display:flex;align-items:cent
 header{padding:16px 4%;justify-content:space-between;font-size:14px;font-weight:600}
 header a{gap:9px}
 header svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
-.brand strong{font:bold italic 26px var(--font);letter-spacing:-3px;padding-right:7px}
 header nav{position:absolute;left:50%;transform:translateX(-50%);background:#ffffff82;border:1px solid var(--line);border-radius:30px;padding:4px}
 header nav a,.resume{padding:8px 17px;border-radius:25px}
 header nav [aria-current=true],.pill{background:var(--ink);color:white}
@@ -251,10 +250,10 @@ video{aspect-ratio:16/9;background:#253342}
  .gallery{padding:22px}
 }
 @media(max-width:620px){
- .brand span,.resume svg{display:none}
+ .brand,.resume svg{display:none}
  header{padding:15px 3%;font-size:13px}
  header nav a,.resume{padding:8px 8px;gap:5px}
- header nav{left:44%}
+ header nav{position:static;transform:none}
 
 }
 @media(prefers-reduced-motion:reduce){
