@@ -1,4 +1,4 @@
-const sections = ['Research','Robotics & Engineering','Creative Projects'];
+const sections = ['Research','Robotics & Engineering','Personal Projects'];
 const pages = ['cover','about',...projects.map(p=>p.id),'skills','closing'];
 const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
@@ -79,10 +79,21 @@ function spread(id){
   return project(projects.find(p=>p.id===id));
 }
 function tabs(id){
-  const targets = [...sections.map((_,i)=>projects.find(p=>p.section===i).id),'skills'];
-  const section = projects.find(p=>p.id===id)?.section;
-  return '<nav class="tabs" aria-label="Sections">'+['Research','Robotics','Creative','Skills'].map((name,i)=>
-    `<a class="cat${i}" href="#${targets[i]}" aria-label="${sections[i]||'Skills & résumé'}" ${(targets[i]===id||section===i)?'aria-current="true"':''}>${name}</a>`).join('')+'</nav>';
+  const active = projects.find(project=>project.id===id);
+  const top = [0,2].map(section=>{
+    const first = projects.find(project=>project.section===section);
+    if(!first) return '';
+    const selected = active?.section===section ? 'aria-current="true"' : '';
+    return `<a class="cat${section}" href="#${first.id}" ${selected}>${sections[section]}</a>`;
+  });
+  const side = projects.map(project=>{
+    const selected = project===active ? 'aria-current="page"' : '';
+    return `<a class="cat${project.section}" href="#${project.id}" ${selected}
+      title="${project.title}" aria-label="${project.title}">
+      <span>${project.tab||project.title}</span><small>${folio(project.id)}</small></a>`;
+  });
+  return `<nav class="tabs" aria-label="Sections">${top.join('')}</nav>
+    <nav class="project-tabs" aria-label="Projects">${side.join('')}</nav>`;
 }
 function arrow(index,direction,corner=false){
   const dest = destination(index,direction);

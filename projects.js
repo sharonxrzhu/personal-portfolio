@@ -17,6 +17,7 @@ const previews = {
 const projects = [
   {
     "id": "edna",
+    "tab": "eDNA",
     "section": 0,
     "title": "Autonomous eDNA Sampling System",
     "image": "images/edna-usv.png",
@@ -39,11 +40,13 @@ const projects = [
   },
   {
     "id": "fluorometer",
+    "tab": "Fluorometer",
     "section": 0,
     "title": "Custom Chlorophyll Fluorometer"
   },
   {
     "id": "detector",
+    "tab": "Detector",
     "section": 0,
     "title": "Handheld ChipSat Detector",
     "image": "images/chipsat-detector-photo.jpg",
@@ -64,6 +67,7 @@ const projects = [
   },
   {
     "id": "deployer",
+    "tab": "Deployer",
     "section": 0,
     "title": "Chip Sat Deployer",
     "image": "images/deployer.png",
@@ -81,16 +85,19 @@ const projects = [
   },
   {
     "id": "wall-e",
+    "tab": "WALL-E",
     "section": 1,
     "title": "Interactive WALL-E"
   },
   {
     "id": "pat-pat",
+    "tab": "Pat Pat",
     "section": 1,
     "title": "Pat Pat Satellite"
   },
   {
     "id": "airxrp",
+    "tab": "AirXRP",
     "section": 1,
     "title": "AirXRP Educational Drone",
     "image": "images/airxrp-drone.jpg",
@@ -113,6 +120,7 @@ const projects = [
   },
   {
     "id": "baby-yoda",
+    "tab": "Baby Yoda",
     "section": 1,
     "title": "Baby Yoda Electrical System",
     "image": "images/babyyoda.png",
@@ -131,6 +139,7 @@ const projects = [
   },
   {
     "id": "agxrp",
+    "tab": "AgXRP",
     "section": 1,
     "title": "AgXRP z-section connection",
     "image": "images/AgXRP.png",
@@ -148,6 +157,7 @@ const projects = [
   },
   {
     "id": "cube",
+    "tab": "Cube Robot",
     "section": 1,
     "title": "Cube Collecting Robot",
     "image": "images/MAE3783_robot.png",
@@ -165,6 +175,7 @@ const projects = [
   },
   {
     "id": "fpga",
+    "tab": "FPGA",
     "section": 1,
     "title": "FPGA Door Monitor",
     "image": "images/ece2300.jpg",
@@ -183,6 +194,7 @@ const projects = [
   },
   {
     "id": "gastly",
+    "tab": "Gastly",
     "section": 2,
     "title": "Gastly Humidifier",
     "image": "images/gastly1.png",
@@ -200,6 +212,7 @@ const projects = [
   },
   {
     "id": "pokeball",
+    "tab": "Pokéball",
     "section": 2,
     "title": "Pokeball Lamp",
     "image": "images/pokeball0.png",
@@ -220,11 +233,13 @@ const projects = [
   },
   {
     "id": "crafts",
+    "tab": "Crochet",
     "title": "Crocheted Crafts",
     "section": 2
   },
   {
     "id": "creations",
+    "tab": "More builds",
     "title": "Other Personal Creations",
     "section": 2
   }

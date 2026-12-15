@@ -4,7 +4,7 @@ Open index.html locally or run `python3 -m http.server 8000` from this folder. T
 
 ## Update a project
 
-In projects.js, copy an entry in the projects array. Give it a unique lowercase id for its URL and place it in reading order. Use section 0 for research, 1 for robotics and engineering, or 2 for creative projects. An entry with just id, section, and title displays a coming-soon spread.
+In projects.js, copy an entry in the projects array. Give it a unique lowercase id for its URL and place it in reading order. Use section 0 for research, 1 for robotics and engineering, or 2 for creative projects. Use the optional tab field for a short right-edge label. Narrow screens display the matching contents page number. Research and Personal Projects link to the first entries in sections 0 and 2. An entry with just id, section, and title displays a coming-soon spread.
 
 For a documented project, add image, alt, summary, tags, description, and media. Optional institution and date strings appear under the title. Use the media array for project photos and MOV or MP4 demonstrations. The first photo appears only once. File names are case-sensitive. Add descriptive captions to mediaLabels in binder.js.
 
