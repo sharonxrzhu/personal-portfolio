@@ -94,7 +94,7 @@ h3{font-size:17px;margin:24px 0 7px}
 p{margin:10px 0 18px}
 em{display:block;font:italic 22px var(--font);transform:rotate(-2deg);text-align:center}
 .portrait,.photo{position:relative;display:block;background:white;border:7px solid white;padding:0;box-shadow:1px 3px 9px #39281330;width:100%;margin:25px auto 18px}
-.portrait{width:42%;transform:rotate(-3deg)}
+.portrait{width:96%;transform:rotate(-1.5deg);cursor:zoom-in}
 
 .photo{cursor:zoom-in}
 .photo img,video{display:block;width:100%;max-height:310px;object-fit:contain}
@@ -164,7 +164,7 @@ article+article,.right.leaf{transform-origin:left}
 .compact p{margin:7px 0}
 .page-content.compact .list a{padding-block:3px;min-height:0}
 .compact .category{margin-block:6px 2px}
-.compact .portrait{width:min(36%,16svh);margin:14px auto 10px}
+.compact .portrait{width:min(94%,42svh);margin:14px auto 10px}
 .compact>.photo{margin:17px auto 10px}
 .compact>.photo img{height:min(26svh,240px)}
 .compact .media .photo img{height:min(15svh,120px)}
@@ -178,7 +178,7 @@ article+article,.right.leaf{transform-origin:left}
  .paper .compact>.photo,.paper .compact .portrait{float:left;width:38%;margin:10px 18px 8px 0}
  .compact .media{display:flex;justify-content:center}
  .compact .media>*{max-width:40%;min-width:0}
- .paper .compact .portrait{width:14%;margin-top:4px}
+ .paper .compact .portrait{width:36%;margin-top:4px}
  .paper .compact .media video{height:15svh}
  .paper .compact .media .photo img{height:12svh}
  .paper .compact .links a:first-child{flex-basis:auto}
@@ -202,7 +202,14 @@ article+article .folio{left:auto;right:55px}
 .leaf:after,.under:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#452f1714,transparent 26%,#452f1712 72%,transparent);pointer-events:none}
 .leaf:after{animation:bend .72s ease both}
 @keyframes bend{0%,100%{opacity:0}45%{opacity:1;box-shadow:10px 2px 26px #3d301e44;border-radius:0 15% 12% 0}}
-.portrait img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+/* Keep the four original cutouts in the same arrangement at either size. */
+.collage{position:relative;display:block;aspect-ratio:1220/636;background:white}
+.collage img{position:absolute;bottom:0;height:auto;max-height:none}
+.collage .suit{left:26%;width:49%}
+.collage .costume{right:0;width:24%}
+.collage .hat{left:1%;width:23%;bottom:44%}
+.collage .sunglasses{left:2%;width:22%}
+dialog .collage{width:min(calc(95vw - 24px),calc(190svh - 210px),1220px)}
 .portrait:after{content:"";position:absolute;top:-15px;left:22%;width:56%;height:24px;background:#f5e5b9c9;transform:rotate(6deg)}
 article:has(.portrait),article:has(.sign){
  background-image:linear-gradient(#6597b514 1px,transparent 1px),linear-gradient(90deg,#6597b514 1px,transparent 1px);
@@ -240,7 +247,6 @@ video{aspect-ratio:16/9;background:#253342}
  .folio{left:50%;transform:translateX(-50%)}
  .corner.next{left:auto;right:0;transform:scaleX(-1)}
  .open .rings{display:none}
- .portrait{width:60%}
  .label small{font-size:max(10px,1.9cqw);letter-spacing:.04em}
  .label span{font-size:max(10px,2.2cqw)}
  .cover .pill{padding:10px 14px;left:14%}
@@ -262,9 +268,8 @@ video{aspect-ratio:16/9;background:#253342}
 .links{font-size:15px;gap:6px 15px}
 @media(min-width:821px) and (min-height:481px){
  .paper:has(.index),.paper:has(.portrait){padding-top:22px}
- .portrait{width:clamp(120px,calc(24svh - 54px),194px);margin:19px auto 12px}
- .portrait+em{font-size:19px}
- .paper:has(.portrait) h1{margin:4px 0 12px}
+ .portrait{margin:24px auto 18px}
+ .paper:has(.portrait) h2{margin:4px 0 12px}
  .paper:has(.portrait) p{margin:10px 0;line-height:1.42}
  .index .list a{padding:clamp(2px,calc(3svh - 24px),8px) 0;line-height:1.32}
  .index .category{margin-top:9px}

@@ -89,13 +89,16 @@ function render(event){
 
 }
 main.addEventListener('click',e=>{
-  const img=e.target.closest?.('.photo')?.querySelector('img');
-  if(img){
-    const full=dialog.querySelector('img');
-    full.src=img.dataset.original;
-    full.alt=img.alt;
-    dialog.showModal();
+  const collage=e.target.closest('.portrait')?.querySelector('.collage');
+  const photo=e.target.closest('.photo')?.querySelector('img');
+  if(!collage && !photo) return;
+  const preview=(collage || photo).cloneNode(true);
+  if(photo){
+    preview.loading='eager';
+    preview.src=photo.dataset.original;
   }
+  dialog.lastElementChild.replaceWith(preview);
+  dialog.showModal();
 });
 document.addEventListener('keydown',e=>{
   if(dialog.open||current<0||e.altKey||e.metaKey||e.ctrlKey||e.target.closest?.('video')) return;

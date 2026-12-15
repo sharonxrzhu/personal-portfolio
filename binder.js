@@ -10,7 +10,14 @@ const contacts = `<div class="links">
 <a href="https://github.com/sharonxrzhu">GitHub ↗</a>
 <a href="images/Xinrong_Zhu_Resume.pdf" download>Download résumé ↓</a></div>`;
 const about = `<small>About me · Xinrong Zhu</small><h1>Hi, I’m Xinrong!</h1>
-  <div class="portrait"><img src="images/preview/headshot2.jpg" alt="Xinrong Zhu"></div>
+  <button class="portrait" aria-label="Enlarge all four portraits of Xinrong">
+    <span class="collage">
+      <img class="suit" src="images/headshot_1.png" alt="Xinrong in a suit and green tie">
+      <img class="costume" src="images/headshot_2.png" alt="Xinrong in an orange costume">
+      <img class="hat" src="images/headshot_3.png" alt="Xinrong wearing an animal hat">
+      <img class="sunglasses" src="images/headshot_4.png" alt="Xinrong in red sunglasses">
+    </span>
+  </button>
   <em>Xinrong (shin-rong) Zhu</em>
   <p>I study Electrical and Computer Engineering at Cornell University, with a minor in Robotics.</p>
   <p>I love building things that bring electronics, code, and mechanical design together. My research spans aquatic eDNA sampling and ChipSat hardware.</p>
