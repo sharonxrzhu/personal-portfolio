@@ -155,7 +155,7 @@ article{height:100%;min-height:0;touch-action:pan-y pinch-zoom;backface-visibili
 article+article,.right.leaf{transform-origin:left}
 .paper{height:calc(100% - 38px);overflow:clip;padding:clamp(22px,3cqw,38px) 4.3cqw 0}
 .page-content{display:flow-root}
-.page-content>:first-child{margin-top:0}
+.paper .page-content>:first-child{margin-top:0}
 .page-content>:last-child{margin-bottom:0}
 /* Reclaim whitespace before reducing type on dense pages. */
 .compact{line-height:1.36}
