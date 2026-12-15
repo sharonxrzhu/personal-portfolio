@@ -99,14 +99,13 @@ function spread(id){
     <a class="category cat3" href="#skills">Skills & résumé <small>${folio('skills')}</small></a></div>`];
   if(id==='hobbies') return [
     `<small>Outside the lab</small><h1>Hobbies</h1>
-     <h3>Snowboarding & break dancing</h3>
-     <p>When I’m away from my workbench, I enjoy snowboarding and break dancing.</p>
-     <h3>Gaming & Pokémon</h3>
-     <p>I also enjoy gaming and Pokémon.</p>
-     <h3>Making things by hand</h3>
-     <p>My crafts range from crocheted toys to 3D-printed designs.</p>`,
+     <p>When I’m away from my workbench, I enjoy snowboarding.</p>
+     <div class="hobby-print snow">${photo('images/hobbies-snowboarding.png','Xinrong in snowboarding goggles beside a snowy trail sign')}</div>`,
     `<h2>Crochet & crafting</h2>
-     <div class="craft-photo">${photo('images/hobbies-crafting.png','Handmade crafts including a cardboard camera, a crocheted Psyduck, a decorated picture frame and miniature charms')}</div>`
+     <p>My crafts range from crocheted toys to 3D-printed designs.</p>
+     <div class="hobby-print crafts">${photo('images/hobbies-crafting.png','Handmade crafts including a cardboard camera, a crocheted Psyduck, a decorated picture frame and miniature charms')}</div>
+     <p>I’m also a big fan of Pokémon.</p>
+     <div class="hobby-print pokemon">${photo('images/hobbies-pokemon.png','Xinrong wearing a Snorlax shirt at the Pokémon Café')}</div>`
   ];
   if(id==='skills') return skills;
   if(id==='closing') return [

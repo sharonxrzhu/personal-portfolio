@@ -363,10 +363,25 @@ main:has(.stage){padding-top:50px;padding-inline:clamp(22px,4vw,70px) 118px}
 }
 
 .hobbies{--color:#f3c5af}
-.craft-photo{padding-top:8px}
-.craft-photo .photo{transform:rotate(-1.5deg)}
-.craft-photo .photo img{height:auto;aspect-ratio:1630/914}
-.craft-photo .photo:first-of-type:before{height:2.2cqw;top:-2cqw}
+.hobby-print{padding:12px 0 6px;margin:auto;width:min(95%,var(--size))}
+.hobby-print .photo{margin:0 auto;transform:rotate(var(--tilt))}
+.hobby-print .photo img{height:auto;max-height:none;aspect-ratio:var(--ratio)}
+.hobby-print .photo:first-of-type:before{height:2.2cqw;top:-1.7cqw}
+.snow{--size:34svh;--ratio:1080/1464;--tilt:-2deg}
+.crafts{--size:44svh;--ratio:1630/914;--tilt:-1.5deg}
+.pokemon{--size:28svh;--ratio:778/610;--tilt:2deg}
+@media(max-height:480px){
+ .page-content:has(.hobby-print){display:grid;align-content:start;column-gap:4%}
+ .page-content:has(.snow){grid-template-columns:1fr 26svh}
+ .snow{grid-area:1/2/4/3}
+ .page-content:has(.crafts){grid-template-columns:1fr 1fr}
+ .page-content:has(.crafts) h2{grid-column:1/-1;margin-bottom:0}
+ .page-content:has(.crafts) p{grid-row:2}
+ .crafts,.pokemon{grid-row:3}
+ .page-content .hobby-print{padding:5px 0}
+ .hobby-print .photo img{max-height:30svh}
+ .hobby-print .photo{border-width:3px}
+}
 @media(min-width:821px) and (min-height:481px){
  .open .tabs{right:16px;width:calc(50% - 30px)}
  .open .tabs a{font-size:clamp(12px,1.13cqw,14px)}
