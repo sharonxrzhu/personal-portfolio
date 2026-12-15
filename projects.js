@@ -1,5 +1,4 @@
 const previews = {
-  "images/deployer.MOV": "images/preview/deployer.mp4",
   "images/ece2300.MOV": "images/preview/ece2300.mp4",
   "images/gastly.MOV": "images/preview/gastly.mp4",
   "images/gastly0.png": "images/preview/gastly0.jpg",
@@ -91,30 +90,6 @@ const projects = [
       "Developed a revised PCB incorporating the Wio-E5 wireless module and an improved power regulation system."
     ],
     "results": "Successfully established LoRa communication with ChipSats and verified telemetry reception. Developed a second hardware revision to address component obsolescence and improve power management."
-  },
-  {
-    "id": "deployer",
-    "tab": "Deployer",
-    "tabLabel": "ChipSat Deployer",
-    "section": 0,
-    "title": "ChipSat Deployment Mechanism",
-    "image": "images/deployer.png",
-    "alt": "Chip Sat Deployer",
-    "tags": [
-      "3D printing",
-      "Fusion 360"
-    ],
-    "media": [
-      "images/deployer.MOV",
-      "images/deployer.png"
-    ],
-    "goal": "Develop a lightweight mechanism capable of securely carrying and releasing ChipSats from an RC aircraft for deployment testing.",
-    "contributions": [
-      "Co-designed a servo-actuated release mechanism using Fusion 360 and 3D printing.",
-      "Integrated a spring-loaded door and rubber-band ejection mechanism.",
-      "Iterated the mechanical design to improve release reliability and prevent the satellite from becoming jammed."
-    ],
-    "results": "Produced a functional deployment mechanism through iterative prototyping and ground testing, and integrated it onto an RC aircraft for flight testing."
   },
   {
     "id": "airxrp",
