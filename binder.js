@@ -1,5 +1,5 @@
 const sections = ['Research','Robotics & Engineering','Personal Projects'];
-const pages = ['cover','about',...projects.map(p=>p.id),'skills','closing'];
+const pages = ['cover','about',...projects.map(p=>p.id),'hobbies','skills','closing'];
 const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
 const binder = document.querySelector('#binder');
@@ -70,7 +70,22 @@ function project(p){
 function spread(id){
   if(id==='about') return [about,`<div class="index"><h2>Contents</h2>
     ${sections.map((_,i)=>group(i)).join('')}
+    <a class="category hobbies" href="#hobbies">Hobbies <small>${folio('hobbies')}</small></a>
     <a class="category cat3" href="#skills">Skills & résumé <small>${folio('skills')}</small></a></div>`];
+  if(id==='hobbies') return [
+    `<small>Outside the lab</small><h1>Hobbies</h1>
+     <h3>Crochet & crafting</h3>
+     <p>I like making things by hand, from crocheted crafts to 3D-printed designs.</p>
+     <h3>Snowboarding & break dancing</h3>
+     <p>When I’m away from my workbench, I enjoy snowboarding and break dancing.</p>
+     <h3>Gaming & Pokémon</h3>
+     <p>I built a lamp that switches on when you press the Poké Ball button and a Gastly humidifier that makes its own mist.</p>`,
+    `<small>From my workbench</small><h2>Pokémon-inspired builds</h2>
+     <div class="hobby-photos">${['gastly','pokeball'].map(key=>{
+       const item=projects.find(project=>project.id===key);
+       return `<a href="#${key}"><img src="${previews[item.image]||item.image}" alt="${item.alt}">${item.title} →</a>`;
+     }).join('')}</div>`
+  ];
   if(id==='skills') return skills;
   if(id==='closing') return [
     '<small>End of portfolio</small><h1>Thanks for visiting!</h1><img class="sign" src="satellite.svg" alt=""><em>Xinrong Zhu</em>',
@@ -80,11 +95,16 @@ function spread(id){
 }
 function tabs(id){
   const active = projects.find(project=>project.id===id);
-  const top = [0,2].map(section=>{
-    const first = projects.find(project=>project.section===section);
-    if(!first) return '';
-    const selected = active?.section===section ? 'aria-current="true"' : '';
-    return `<a class="cat${section}" href="#${first.id}" ${selected}>${sections[section]}</a>`;
+  const top = [
+    {label:'About Me',target:'about',color:'cat3'},
+    {label:'Research Projects',section:0,color:'cat0'},
+    {label:'Personal Projects',section:2,color:'cat2'},
+    {label:'Hobbies',target:'hobbies',color:'hobbies'}
+  ].map(({label,target,section,color})=>{
+    const href = target || projects.find(project=>project.section===section)?.id;
+    if(!href) return '';
+    const selected = (target ? id===target : active?.section===section) ? 'aria-current="true"' : '';
+    return `<a class="${color}" href="#${href}" ${selected}>${label}</a>`;
   });
   const side = projects.map(project=>{
     const selected = project===active ? 'aria-current="page"' : '';
