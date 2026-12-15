@@ -64,7 +64,7 @@ function project(p){
   );
   return [
     heading+photo(p.image,p.alt)+`<p>${p.summary}</p><div class="tags">${p.tags.map(t=>'<span>'+t+'</span>').join('')}</div>`,
-    `<small>Design & development</small><h2>My contributions</h2><p>${p.description.replaceAll('\n','<br>')}</p><div class="media">${media.join('')}</div>`
+    `<small>Design & development</small><h2>My contributions</h2><p>${p.description.replace(/\s*\n\s*/g,'</p><p>')}</p><div class="media">${media.join('')}</div>`
   ];
 }
 function spread(id){

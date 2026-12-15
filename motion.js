@@ -1,5 +1,5 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const single = matchMedia('(max-width:820px)');
+const single = matchMedia('(max-width:820px), (max-height:480px)');
 const timing = {duration:720,easing:'cubic-bezier(.35,.05,.22,1)'};
 
 function transition(old,rect,from,to){
