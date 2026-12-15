@@ -117,7 +117,6 @@ article+article .corner{left:auto;right:0;transform:scaleX(-1)}
 dialog{padding:10px;border:none;max-width:95vw;background:var(--paper)}
 dialog::backdrop{background:#152332cf}
 dialog img{display:block;max-width:90vw;max-height:80svh}
-dialog form{text-align:right}
 dialog button{border:none;background:transparent;padding:8px}
 /* Objects around the desk */
 .desk{position:fixed;inset:95px 0 0;overflow:hidden;pointer-events:none}
@@ -394,4 +393,8 @@ main:has(.stage){padding-top:50px;padding-inline:clamp(22px,4vw,70px) 118px}
 .contributions li+li{margin-top:.55em}
 .contributions li::marker{color:#52728c}
 .compact .contributions li+li{margin-top:.35em}
-.cards img[src$=".svg"]{object-fit:contain}
+.cards img[src$=".svg"],.cards img[src$="water-quality-image.png"]{object-fit:contain}
+.paper .photo img[src$="water-quality-image.png"]{height:auto;aspect-ratio:1568/522}
+dialog form{display:flex;align-items:center;justify-content:space-between;gap:1em}
+dialog form a{font-size:14px;text-decoration:underline}
+.photo:first-of-type:has(img[src$="water-quality-image.png"]):before{height:2cqw;top:-2cqw;transform:rotate(1deg)}

@@ -45,14 +45,16 @@ const projects = [
     "tab": "Fluorometer",
     "section": 0,
     "title": "Wireless Water Quality Monitor & Chlorophyll Fluorometer",
-    "image": "images/wireless-water-quality.svg",
-    "alt": "Conceptual overview of the fluorometer’s LED, optical filter, photodiode and transimpedance amplifier",
+    "image": "images/water-quality-image.png",
+    "alt": "Water quality system diagram, labeled fluorometer prototype and initial photodiode amplifier circuit",
     "tags": [
       "Optical sensing",
       "Analog circuits",
       "ESP32"
     ],
-    "media": [],
+    "media": [
+      "images/wireless-water-quality.svg"
+    ],
     "goal": "Develop a low-cost wireless sensing system for monitoring water quality and chlorophyll concentration in aquatic environments.",
     "contributions": [
       "Designed a custom chlorophyll fluorometer using a blue excitation LED, optical filter, photodiode, and transimpedance amplifier.",
@@ -77,7 +79,8 @@ const projects = [
     ],
     "media": [
       "images/chipsat-detector-photo.jpg",
-      "images/chipsat-detector-pcb.jpg"
+      "images/chipsat-detector-pcb.jpg",
+      "images/chipsat-detector-schematic.png"
     ],
     "institution": "Cornell · Space Systems Design Studio",
     "goal": "Develop a portable device capable of receiving wireless telemetry from miniature satellites and assisting with their localization and recovery after deployment.",

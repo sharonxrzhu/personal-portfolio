@@ -49,6 +49,8 @@ function photo(src,alt){
   return `<button class="photo" aria-label="Enlarge ${alt}"><img loading="lazy" data-original="${src}" src="${previews[src]||src}" alt="${alt}"></button>`;
 }
 const mediaLabels = {
+  'chipsat-detector-schematic.png':'Circuit schematic showing the microcontroller, LoRa radio, GPS, antenna tuning and power supply',
+  'wireless-water-quality.svg':'Conceptual overview of the optical sensing system',
   'wall-e-front.png':'Front view of the CAD model',
   'wall-e-back.png':'Rear view of the CAD model',
   'pat-pat-faces.png':'OLED expressions for each interaction state',

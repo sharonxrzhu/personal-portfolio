@@ -95,6 +95,7 @@ main.addEventListener('click',e=>{
   preview.loading='eager';
   preview.src=photo.dataset.original || photo.src;
   preview.alt=photo.alt.replace(/^Enlarge /,'');
+  dialog.querySelector("a").href=preview.src;
   dialog.lastElementChild.replaceWith(preview);
   dialog.showModal();
 });
