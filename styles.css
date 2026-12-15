@@ -209,8 +209,7 @@ article:has(.portrait),article:has(.sign){
  background-size:22px 22px
 }
 .cat0{--color:#b7dbc4}
-.cat1{--color:#bfcfec}
-.cat2{--color:#dec9eb}
+.cat1{--color:#dec9eb}
 .cat3{--color:#f5dfaa}
 .category{display:flex;justify-content:space-between;align-items:center;border-left:6px solid var(--color);padding-left:9px;font-weight:650;margin:12px 0 3px;font-size:16px}
 .index h2{margin:0 0 10px}

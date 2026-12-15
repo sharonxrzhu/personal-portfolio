@@ -1,4 +1,4 @@
-const sections = ['Research','Robotics & Engineering','Personal Projects'];
+const sections = ['Research Projects','Personal Projects'];
 const pages = ['cover','about',...projects.map(p=>p.id),'hobbies','skills','closing'];
 const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
@@ -97,8 +97,7 @@ function tabs(id){
   const active = projects.find(project=>project.id===id);
   const top = [
     {label:'About Me',target:'about',color:'cat3'},
-    {label:'Research Projects',section:0,color:'cat0'},
-    {label:'Personal Projects',section:2,color:'cat2'},
+    ...sections.map((label,section)=>({label,section,color:'cat'+section})),
     {label:'Hobbies',target:'hobbies',color:'hobbies'}
   ].map(({label,target,section,color})=>{
     const href = target || projects.find(project=>project.section===section)?.id;

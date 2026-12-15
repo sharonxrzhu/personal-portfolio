@@ -87,6 +87,47 @@ const projects = [
     "description": "Co-designed and built a 3D-printed deployer mechanism for a chip satellite with a master student researcher, tested by mounting to an RC aircraft. The deployer uses a servo motor to release the satellite with the force of a rubber band. The housing was designed in Fusion 360 with tight tolerances for a secure hold during flight, and a timed release mechanism ensures a clean deployment trajectory. Multiple iterations were printed and tested on the ground before the final RC aircraft flight test."
   },
   {
+    "id": "gastly",
+    "tab": "Gastly",
+    "tabLabel": "Gastly Humidifier",
+    "section": 1,
+    "title": "Gastly Humidifier",
+    "image": "images/gastly1.png",
+    "alt": "Gastly Humidifier",
+    "summary": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, on a custom sculpted stand made in Blender.",
+    "tags": [
+      "Blender",
+      "3D Printing"
+    ],
+    "media": [
+      "images/gastly.MOV",
+      "images/gastly0.png"
+    ],
+    "description": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, mounted on a custom gas-like stand made with Blender. The Gastly body was sculpted in Blender to capture the ghost's wispy shape, then exported and printed in translucent filament for a glowing effect. An ultrasonic mist module sits inside the base, and two separate push buttons allow independent control of the RGB LED eyes and the mist output."
+  },
+  {
+    "id": "pokeball",
+    "tab": "Pokéball",
+    "tabLabel": "Pokéball Lamp",
+    "section": 1,
+    "title": "Pokeball Lamp",
+    "image": "images/pokeball0.png",
+    "alt": "Pokeball Lamp",
+    "summary": "A Poké Ball lamp with a machined aluminum stand (lathe & mill) and a custom 3D-printed shade that toggles on/off via the Poké Ball button.",
+    "tags": [
+      "Machining",
+      "Fusion 360",
+      "3D Printing"
+    ],
+    "media": [
+      "images/pokeball.MOV",
+      "images/pokeball0.png",
+      "images/pokeball1.png",
+      "images/pokeball2.JPG"
+    ],
+    "description": "A Poké Ball lamp with a machined aluminum stand using a lathe and mill, and a custom 3D-printed lampshade that turns light on and off via the Poké Ball button. The aluminum base was turned on a lathe to a smooth cylinder, then faced and drilled on the mill to accept the lamp hardware. The Poké Ball shell was modeled in Fusion 360 to closely match the proportions of the original, printed in two halves with a hidden push-button switch wired through the stand to toggle the LED."
+  },
+  {
     "id": "wall-e",
     "tab": "WALL-E",
     "tabLabel": "Interactive WALL-E",
@@ -201,57 +242,16 @@ const projects = [
     "institution": "Cornell · ECE 2300"
   },
   {
-    "id": "gastly",
-    "tab": "Gastly",
-    "tabLabel": "Gastly Humidifier",
-    "section": 2,
-    "title": "Gastly Humidifier",
-    "image": "images/gastly1.png",
-    "alt": "Gastly Humidifier",
-    "summary": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, on a custom sculpted stand made in Blender.",
-    "tags": [
-      "Blender",
-      "3D Printing"
-    ],
-    "media": [
-      "images/gastly.MOV",
-      "images/gastly0.png"
-    ],
-    "description": "A 3D-printed Gastly humidifier with independent button controls for lighting and mist, mounted on a custom gas-like stand made with Blender. The Gastly body was sculpted in Blender to capture the ghost's wispy shape, then exported and printed in translucent filament for a glowing effect. An ultrasonic mist module sits inside the base, and two separate push buttons allow independent control of the RGB LED eyes and the mist output."
-  },
-  {
-    "id": "pokeball",
-    "tab": "Pokéball",
-    "tabLabel": "Pokéball Lamp",
-    "section": 2,
-    "title": "Pokeball Lamp",
-    "image": "images/pokeball0.png",
-    "alt": "Pokeball Lamp",
-    "summary": "A Poké Ball lamp with a machined aluminum stand (lathe & mill) and a custom 3D-printed shade that toggles on/off via the Poké Ball button.",
-    "tags": [
-      "Machining",
-      "Fusion 360",
-      "3D Printing"
-    ],
-    "media": [
-      "images/pokeball.MOV",
-      "images/pokeball0.png",
-      "images/pokeball1.png",
-      "images/pokeball2.JPG"
-    ],
-    "description": "A Poké Ball lamp with a machined aluminum stand using a lathe and mill, and a custom 3D-printed lampshade that turns light on and off via the Poké Ball button. The aluminum base was turned on a lathe to a smooth cylinder, then faced and drilled on the mill to accept the lamp hardware. The Poké Ball shell was modeled in Fusion 360 to closely match the proportions of the original, printed in two halves with a hidden push-button switch wired through the stand to toggle the LED."
-  },
-  {
     "id": "crafts",
     "tab": "Crochet",
     "tabLabel": "Crocheted Crafts",
     "title": "Crocheted Crafts",
-    "section": 2
+    "section": 1
   },
   {
     "id": "creations",
     "tab": "More builds",
     "title": "Other Personal Creations",
-    "section": 2
+    "section": 1
   }
 ];
