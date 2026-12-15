@@ -154,7 +154,8 @@ const projects = [
     "title": "Pat Pat Satellite",
     "institution": "Cornell ECE 4760 · Ithaca, NY",
     "date": "Fall 2026",
-    "image": "images/pat-pat.jpg",
+    "image": "images/pat-pat-gif.gif",
+    "still": "images/pat-pat.jpg",
     "alt": "Pat Pat Satellite on its stand with an OLED face and two solar panel wings",
     "tags": [
       "RP2350",
@@ -163,6 +164,7 @@ const projects = [
       "OLED"
     ],
     "media": [
+      "images/pat-pat.jpg",
       "images/pat-pat-faces.png",
       "images/pat-pat-wiring.png"
     ],

@@ -93,7 +93,7 @@ main.addEventListener('click',e=>{
   if(!photo) return;
   const preview=photo.cloneNode();
   preview.loading='eager';
-  preview.src=photo.dataset.original || photo.src;
+  preview.src=photo.closest('picture') ? photo.currentSrc : photo.dataset.original || photo.src;
   preview.alt=photo.alt.replace(/^Enlarge /,'');
   dialog.querySelector("a").href=preview.src;
   dialog.lastElementChild.replaceWith(preview);

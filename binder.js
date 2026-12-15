@@ -38,21 +38,26 @@ const cover = `<a class="cover" href="#about">
 <span class="pill">Open binder &nbsp; →</span></a>`;
 const number = n=>String(n).padStart(2,'0');
 const folio = id=>number(2*pages.indexOf(id)-1);
+function projectImage(src,alt,still){
+  const img = `<img loading="lazy" data-original="${src}" src="${previews[src]||src}" alt="${alt}">`;
+  return still ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${still}">${img}</picture>` : img;
+}
 function group(section, cards=false){
   const items = projects.filter(p=>p.section===section).map(p=>{
-    const preview = cards ? (p.image ? `<img loading="lazy" src="${previews[p.image]||p.image}" alt="${p.alt}">` : '<strong>Coming soon</strong>') : '';
+    const preview = cards ? (p.image ? projectImage(p.image,p.alt,p.still) : '<strong>Coming soon</strong>') : '';
     return `<a href="#${p.id}">${preview}<span>${p.title}</span><small>${folio(p.id)}</small></a>`;
   });
   return `<h3 class="category cat${section}">${sections[section]}</h3><div class="${cards?'cards':'list'}">${items.join('')}</div>`;
 }
-function photo(src,alt){
-  return `<button class="photo" aria-label="Enlarge ${alt}"><img loading="lazy" data-original="${src}" src="${previews[src]||src}" alt="${alt}"></button>`;
+function photo(src,alt,still){
+  return `<button class="photo" aria-label="Enlarge ${alt}">${projectImage(src,alt,still)}</button>`;
 }
 const mediaLabels = {
   'chipsat-detector-schematic.png':'Circuit schematic showing the microcontroller, LoRa radio, GPS, antenna tuning and power supply',
   'wireless-water-quality.svg':'Conceptual overview of the optical sensing system',
   'wall-e-front.png':'Front view of the CAD model',
   'wall-e-back.png':'Rear view of the CAD model',
+  'pat-pat.jpg':'Assembled satellite on its stand',
   'pat-pat-faces.png':'OLED expressions for each interaction state',
   'pat-pat-wiring.png':'Pico 2 W wiring diagram for sensors, motors, display and panels',
   'edna-overview.png':'System overview',
@@ -77,7 +82,7 @@ function project(p){
     photo(src,p.title+' · '+(mediaLabels[src.split('/').pop()]||'Additional photograph'))
   );
   return [
-    heading+photo(p.image,p.alt)+`
+    heading+photo(p.image,p.alt,p.still)+`
      <h2 class="project-subhead">Project Goal</h2><p>${p.goal}</p>
      <div class="tags">${p.tags.map(t=>'<span>'+t+'</span>').join('')}</div>`,
     `<h2>My Contributions</h2>
