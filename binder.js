@@ -1,5 +1,8 @@
 const sections = ['Research / Professional Projects','Coursework Projects','Personal Projects'];
-const pages = ['cover','about',...projects.map(p=>p.id),'hobbies','skills'];
+const phoneLandscape = matchMedia('(max-height:480px)');
+const hasExtraMedia = p=>Boolean(p.image && p.media?.some(src=>src!==p.image));
+const buildPages = ()=>['cover','about',...projects.flatMap(p=>phoneLandscape.matches && hasExtraMedia(p)?[p.id,p.id+'-2']:[p.id]),'hobbies','skills'];
+let pages = buildPages();
 const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
 const binder = document.querySelector('#binder');
@@ -70,7 +73,7 @@ const mediaLabels = {
   'pokeball2.JPG':'Lamp and stand',
   'gastly0.png':'Humidifier detail'
 };
-function project(p){
+function project(p,part=1){
   const heading = `<h1>${p.title}</h1><div class="affiliation">${[p.institution,p.date].filter(Boolean).join(' · ')}</div>`;
   if(!p.image) return [heading+'<em>Project details coming soon.</em>', '<h2>Explore more</h2>'+group(p.section)];
   const links = Object.entries(p.links || {}).map(([label,url])=>
@@ -80,6 +83,26 @@ function project(p){
     /\.(mov|mp4)$/i.test(src) ? `<div><video controls playsinline preload="none" poster="${previews[p.image]||p.image}" src="${previews[src]||src}" aria-label="${p.title} demonstration"></video><a href="${src}">Open original video ↗</a></div>` :
     photo(src,p.title+' · '+(mediaLabels[src.split('/').pop()]||'Additional photograph'))
   );
+  if(phoneLandscape.matches && hasExtraMedia(p)){
+    if(part===2){
+      return [
+        `<h1 class="cont-title">${p.title} · Continued</h1>
+         <h2 class="project-subhead">Results</h2><p>${p.results}</p>
+         ${links ? `<div class="links project-links">${links}</div>` : ''}`,
+        `<div class="cont-title cont-spacer" aria-hidden="true">${p.title} · Continued</div>
+         <h2 class="project-subhead">Gallery</h2>
+         <div class="media">${media.join('')}</div>`
+      ];
+    }
+    return [
+      heading+photo(p.image,p.alt,p.still)+`
+       <h2 class="project-subhead">Project Goal</h2><p>${p.goal}</p>
+       <div class="tags">${p.tags.map(t=>'<span>'+t+'</span>').join('')}</div>`,
+      `<h2>My Contributions</h2>
+       <ul class="contributions">${p.contributions.map(item=>`<li>${item}</li>`).join('')}</ul>
+       <a class="continues" href="#${p.id}-2">Results &amp; gallery continue next page →</a>`
+    ];
+  }
   return [
     heading+photo(p.image,p.alt,p.still)+`
      <h2 class="project-subhead">Project Goal</h2><p>${p.goal}</p>
@@ -92,11 +115,13 @@ function project(p){
   ];
 }
 function spread(id){
-  if(id==='about') return [about,`<div class="index"><h2>Contents</h2>
+  const part = id.endsWith('-2') ? 2 : 1;
+  const baseId = id.replace(/-2$/,'');
+  if(baseId==='about') return [about,`<div class="index"><h2>Contents</h2>
     ${sections.map((_,i)=>group(i)).join('')}
     <a class="category hobbies" href="#hobbies">Hobbies <small>${folio('hobbies')}</small></a>
     <a class="category cat3" href="#skills">Skills & résumé <small>${folio('skills')}</small></a></div>`];
-  if(id==='hobbies') return [
+  if(baseId==='hobbies') return [
     `<h1>Hobbies</h1>
      <p>When I’m away from my workbench, I enjoy snowboarding.</p>
      <div class="hobby-print snow">${photo('images/hobbies-snowboarding.png','Xinrong in snowboarding goggles beside a snowy trail sign')}</div>`,
@@ -105,11 +130,12 @@ function spread(id){
      <p>I’m also a big fan of Pokémon.</p>
      <div class="hobby-print pokemon">${photo('images/hobbies-pokemon.png','Xinrong wearing a Snorlax shirt at the Pokémon Café')}</div>`
   ];
-  if(id==='skills') return skills;
-  return project(projects.find(p=>p.id===id));
+  if(baseId==='skills') return skills;
+  return project(projects.find(p=>p.id===baseId),part);
 }
 function tabs(id){
-  const active = projects.find(project=>project.id===id);
+  const baseId = id.replace(/-2$/,'');
+  const active = projects.find(project=>project.id===baseId);
   const top = [
     {label:'About Me',target:'about',color:'cat3'},
     ...sections.map((label,section)=>({label,section,color:'cat'+section})),
@@ -117,7 +143,7 @@ function tabs(id){
   ].map(({label,target,section,color})=>{
     const href = target || projects.find(project=>project.section===section)?.id;
     if(!href) return '';
-    const selected = (target ? id===target : active?.section===section) ? 'aria-current="true"' : '';
+    const selected = (target ? baseId===target : active?.section===section) ? 'aria-current="true"' : '';
     const short = ['Research<span class="suffix-pro">/Professional</span>','Coursework','Personal'][section];
     const text = short ? `<span>${short}<span class="suffix"> Projects</span></span>` : label;
     return `<a class="${color}" href="#${href}" aria-label="${label}" ${selected}>${text}</a>`;

@@ -54,7 +54,9 @@ function syncOrientation(){
 function render(event){
   pageResize.disconnect();
   cancelTransition?.();
-  const hash = location.hash==='#contents'?'about':location.hash.slice(1).replace(/\/2$/,'');
+  pages = buildPages();
+  const rawHash = location.hash==='#contents'?'about':location.hash.slice(1).replace(/\/2$/,'');
+  const hash = phoneLandscape.matches ? rawHash : rawHash.replace(/-2$/,'');
   const id = hash==='projects'?'grid':pages.includes(hash)||hash==='grid'?hash:'cover';
   const previous = current;
   const old = main.querySelector('.stage .case');
@@ -108,5 +110,6 @@ document.addEventListener('keydown',e=>{
 });
 enableDrag();
 portrait.addEventListener('change',render);
+phoneLandscape.addEventListener('change',render);
 window.addEventListener('hashchange',render);
 render();
