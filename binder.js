@@ -118,7 +118,7 @@ function tabs(id){
     const href = target || projects.find(project=>project.section===section)?.id;
     if(!href) return '';
     const selected = (target ? id===target : active?.section===section) ? 'aria-current="true"' : '';
-    const short = ['Research/Professional','Coursework','Personal'][section];
+    const short = ['Research<span class="suffix-pro">/Professional</span>','Coursework','Personal'][section];
     const text = short ? `<span>${short}<span class="suffix"> Projects</span></span>` : label;
     return `<a class="${color}" href="#${href}" aria-label="${label}" ${selected}>${text}</a>`;
   });
