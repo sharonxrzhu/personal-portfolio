@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xinrong Zhu · Engineering Portfolio</title>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<script defer src="projects.js"></script>
-<script defer src="desk.js"></script>
-<script defer src="binder.js"></script>
-<script defer src="motion.js"></script>
-<script defer src="script.js"></script>
+<link rel="stylesheet" href="styles.css?v=5">
+<script defer src="projects.js?v=4"></script>
+<script defer src="desk.js?v=4"></script>
+<script defer src="binder.js?v=4"></script>
+<script defer src="motion.js?v=4"></script>
+<script defer src="script.js?v=4"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -25,6 +25,18 @@
 </header>
 <aside class="desk" aria-label="Desk shortcuts"></aside>
 <main tabindex="-1"><noscript>Please enable JavaScript to open the binder.</noscript></main>
+<div class="rotate-prompt" role="status" aria-hidden="true">
+  <div class="rotate-card">
+    <svg class="rotate-icon" viewBox="0 0 80 80" aria-hidden="true">
+      <rect class="phone-ghost" x="26" y="14" width="28" height="48" rx="5"/>
+      <rect class="phone-target" x="16" y="24" width="48" height="28" rx="5"/>
+      <path class="rotate-arrow" d="M58 14a22 22 0 0 1 10 18"/>
+      <path class="rotate-arrow" d="m63 29 5 4 4-5"/>
+    </svg>
+    <h2>Rotate your phone to landscape</h2>
+    <p>Flip your device sideways to open and flip through the binder.</p>
+  </div>
+</div>
 <dialog aria-label="Enlarged photograph"><form method="dialog"><a target="_blank" rel="noopener">Open original ↗</a><button>Close ×</button></form><img alt=""></dialog>
 </body>
 </html>

@@ -30,7 +30,7 @@ const skills = [
   <h2>Résumé &amp; contact</h2>
   <a class="pill" href="images/Xinrong_Zhu_Resume.pdf">View résumé ↗</a>
   ${contacts}
-  <div class="final-links"><a href="#contents">Back to contents →</a><a href="#cover">Close binder</a></div>`
+  <div class="final-links"><a href="#contents">Back to contents →</a></div>`
 ];
 const cover = `<a class="cover" href="#about">
 <span class="label"><small>Engineering &amp; Creative Portfolio</small><b>Xinrong Zhu</b><span>Cornell University | ECE &amp; Robotics</span></span>
