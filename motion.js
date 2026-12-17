@@ -1,5 +1,5 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const portrait = matchMedia('(max-width:600px) and (orientation: portrait), (max-width:820px) and (orientation: portrait) and (pointer: coarse)');
+const portrait = matchMedia('(max-width:820px) and (orientation: portrait) and (hover: none) and (pointer: coarse)');
 const timing = {duration:720,easing:'cubic-bezier(.35,.05,.22,1)'};
 const turnFrames=(sign,offset=0)=>[0,45,90,135,180].map((angle,i)=>({
   transform:`perspective(2000px) rotateY(${(angle-offset)*sign}deg) skewY(${[0,-2,-3,-2,0][i]}deg)`,
