@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 235">
+  <defs>
+    <g id="robot" stroke="#203955" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M160 46V26" fill="none"/>
+      <circle cx="160" cy="20" r="9" fill="#efac49"/>
+      <path d="M108 83 87 68l-15 24 25 14M212 83l21-15 15 24-25 14" fill="#e67d54"/>
+      <rect x="91" y="55" width="138" height="132" rx="34" fill="#a6d2ee"/>
+      <rect x="108" y="77" width="104" height="76" rx="23" fill="#fff8e5"/>
+      <circle cx="139" cy="112" r="14" fill="#456f9f"/>
+      <circle cx="181" cy="112" r="14" fill="#456f9f"/>
+      <circle cx="135" cy="107" r="4" fill="#fff" stroke="none"/>
+      <circle cx="177" cy="107" r="4" fill="#fff" stroke="none"/>
+      <path d="M137 132q23 19 46 0" fill="none"/>
+      <path d="M128 187v20m64-20v20" fill="none"/>
+      <path d="M112 207h32m32 0h32" fill="none" stroke-width="8"/>
+      <path d="M122 58q38-28 76 0" fill="none" stroke="#fff8e5" stroke-width="8"/>
+      <circle cx="112" cy="165" r="7" fill="#efac49"/>
+      <circle cx="160" cy="165" r="7" fill="#e67d54"/>
+      <circle cx="208" cy="165" r="7" fill="#efac49"/>
+    </g>
+    <filter id="edge" x="-20%" y="-20%" width="140%" height="140%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="7"/>
+      <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 .97 0 0 0 1 0"/>
+    </filter>
+  </defs>
+  <use href="#robot" filter="url(#edge)"/>
+  <use href="#robot"/>
+</svg>

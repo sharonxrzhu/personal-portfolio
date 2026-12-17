@@ -10,12 +10,11 @@ function transition(old,rect,from,to){
     return;
   }
   if(!from || !to){
-    // Move the right half from the closed binder's bounds to its final position.
+    // Keep the binder rigid and rotate only the cover around its spine.
     const opening = !from;
     const spread = opening?book:old;
     const lid = (opening?old:book).querySelector('.cover');
     const target = book.getBoundingClientRect();
-    const flat = opening?rect:target;
     const open = opening?target:rect;
     if(!opening){
       book.style.visibility='hidden';
@@ -28,14 +27,16 @@ function transition(old,rect,from,to){
     hinge.inert=true;
     hinge.classList.add('hinge');
     spread.append(hinge);
-    const dx=flat.left-open.left-open.width/2;
-    const dy=flat.top-open.top;
-    spread.style.transformOrigin='50% 0';
-    spread.animate([
-      {transform:`translate(${dx}px,${dy}px) scale(${2*flat.width/open.width},${flat.height/open.height})`,clipPath:'inset(-48px -150px 0 50%)'},
-      {transform:'none',clipPath:'inset(-48px -150px 0 0)'}
-    ],options).onfinish=()=>{hinge.remove();if(!opening){spread.remove();book.style.visibility='';}};
-    hinge.animate([{transform:'perspective(1800px) rotateY(0)'},{transform:'perspective(1800px) rotateY(-179deg)'}],options);
+    hinge.animate(
+      [{transform:'perspective(1800px) rotateY(0)'},{transform:'perspective(1800px) rotateY(-179deg)'}],
+      options
+    ).onfinish=()=>{
+      hinge.remove();
+      if(!opening){
+        spread.remove();
+        book.style.visibility='';
+      }
+    };
     return;
   }
   const forward=from<to;

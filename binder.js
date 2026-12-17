@@ -1,5 +1,5 @@
 const sections = ['Research / Professional Projects','Coursework Projects','Personal Projects'];
-const pages = ['cover','about',...projects.map(p=>p.id),'hobbies','skills','closing'];
+const pages = ['cover','about',...projects.map(p=>p.id),'hobbies','skills'];
 const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
 const binder = document.querySelector('#binder');
@@ -9,7 +9,7 @@ const contacts = `<div class="links">
 <a href="https://linkedin.com/in/xinrongzhu">LinkedIn ↗</a>
 <a href="https://github.com/sharonxrzhu">GitHub ↗</a>
 <a href="images/Xinrong_Zhu_Resume.pdf" download>Download résumé ↓</a></div>`;
-const about = `<small>About me · Xinrong Zhu</small><h2>Hi, I’m Xinrong (shin-rong)!</h2>
+const about = `<h2>Hi, I’m Xinrong (shin-rong)!</h2>
   <div class="portrait" role="group" aria-label="Photos of Xinrong">
     <button class="suit"><img src="images/headshot_1.png" alt="Enlarge Xinrong in a suit and green tie"></button>
     <button class="hat"><img src="images/headshot_3.png" alt="Enlarge Xinrong wearing an animal hat"></button>
@@ -20,16 +20,21 @@ const about = `<small>About me · Xinrong Zhu</small><h2>Hi, I’m Xinrong (shin
   <p>I like building things.</p>
   ${contacts}`;
 const skills = [
-  `<small>Toolkit</small><h1>Skills</h1>
+  `<h1>Skills</h1>
   <h3>Programming & hardware design</h3><p>Python, Java, C++, HTML/CSS/JavaScript, Verilog, KiCad, LTSpice</p>
   <h3>CAD & fabrication</h3><p>Fusion 360, 3D printing, CNC (lathe, mill, drill press), soldering, AutoCAD</p>
   <h3>Lab & tools</h3><p>Oscilloscope, multimeter, power supplies, Microsoft Office, Git/GitHub, VS Code</p>
   <h3>Languages</h3>English (native), Chinese (native)`,
-  `<h2>Résumé</h2><a class="pill" href="images/Xinrong_Zhu_Resume.pdf">View résumé ↗</a><h3>Connect</h3>${contacts}`
+  `<h1>Thanks for visiting!</h1>
+  <img class="sign final-sign" src="satellite.svg" alt="">
+  <h2>Résumé &amp; contact</h2>
+  <a class="pill" href="images/Xinrong_Zhu_Resume.pdf">View résumé ↗</a>
+  ${contacts}
+  <div class="final-links"><a href="#contents">Back to contents →</a><a href="#cover">Close binder</a></div>`
 ];
 const cover = `<a class="cover" href="#about">
 <span class="label"><small>Engineering &amp; Creative Portfolio</small><b>Xinrong Zhu</b><span>Cornell University | ECE &amp; Robotics</span></span>
-<span class="art"><img src="satellite.svg" alt=""><i>✦</i><i>✧</i><i>✦</i></span>
+<span class="art"><img src="robot-face.svg" alt="Smiling robot face sticker"><i>✦</i><i>✧</i><i>✦</i></span>
 <span class="pill">Open binder &nbsp; →</span></a>`;
 const number = n=>String(n).padStart(2,'0');
 const folio = id=>number(2*pages.indexOf(id)-1);
@@ -66,7 +71,7 @@ const mediaLabels = {
   'gastly0.png':'Humidifier detail'
 };
 function project(p){
-  const heading = `<small>${sections[p.section]}</small><h1>${p.title}</h1><div class="affiliation">${[p.institution,p.date].filter(Boolean).join(' · ')}</div>`;
+  const heading = `<h1>${p.title}</h1><div class="affiliation">${[p.institution,p.date].filter(Boolean).join(' · ')}</div>`;
   if(!p.image) return [heading+'<em>Project details coming soon.</em>', '<h2>Explore more</h2>'+group(p.section)];
   const links = Object.entries(p.links || {}).map(([label,url])=>
     `<a href="${url}" target="_blank" rel="noopener">${label} ↗</a>`
@@ -92,7 +97,7 @@ function spread(id){
     <a class="category hobbies" href="#hobbies">Hobbies <small>${folio('hobbies')}</small></a>
     <a class="category cat3" href="#skills">Skills & résumé <small>${folio('skills')}</small></a></div>`];
   if(id==='hobbies') return [
-    `<small>Outside the lab</small><h1>Hobbies</h1>
+    `<h1>Hobbies</h1>
      <p>When I’m away from my workbench, I enjoy snowboarding.</p>
      <div class="hobby-print snow">${photo('images/hobbies-snowboarding.png','Xinrong in snowboarding goggles beside a snowy trail sign')}</div>`,
     `<p>I like making crafts using various materials from cardboard to clay and crochet</p>
@@ -101,10 +106,6 @@ function spread(id){
      <div class="hobby-print pokemon">${photo('images/hobbies-pokemon.png','Xinrong wearing a Snorlax shirt at the Pokémon Café')}</div>`
   ];
   if(id==='skills') return skills;
-  if(id==='closing') return [
-    '<small>End of portfolio</small><h1>Thanks for visiting!</h1><img class="sign" src="satellite.svg" alt=""><em>Xinrong Zhu</em>',
-    '<h2>Get in touch</h2>'+contacts+'<h3><a href="#contents">Back to contents →</a></h3><a class="pill" href="#cover">Close binder</a>'
-  ];
   return project(projects.find(p=>p.id===id));
 }
 function tabs(id){

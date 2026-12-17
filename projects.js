@@ -33,11 +33,15 @@ const projects = [
     "institution": "Cornell · Collective Embodied Intelligence Lab",
     "goal": "Develop a low-cost, autonomous environmental DNA sampling system for aquatic biodiversity monitoring that can be integrated into an unmanned surface vehicle.",
     "contributions": [
-      "Designed a motorized water collection mechanism with Hall-effect depth tracking.",
-      "Developed mechanical assemblies and integrated pumps, sensors, servo-actuated pinch valves, and a linear actuator.",
-      "Designed the power and control circuitry and developed Arduino and ESP32 firmware."
+      "Designed, fabricated, and assembled the first tested Arduino-based prototype, including its bill of materials, component sourcing, CAD, 3D-printed parts, and fluidic system.",
+      "Developed a motorized spool that lowers 12 feet of sampling tube with Hall-effect depth tracking, plus a peristaltic workflow for water collection and air-drying the filter.",
+      "Integrated flow and turbidity sensors, servo-actuated pinch valves, pumps, and a linear actuator that injects preservation liquid after filtration.",
+      "Designed the power and control circuitry and a replaceable fluid path that simplifies flushing and chemical decontamination between sampling cycles."
     ],
-    "results": "Developed a working prototype capable of automating water collection, filtration, air drying, and sample preservation. The project was featured at NERC 2026, and I received $1,800 in research funding through Cornell’s Dean Archer Undergraduate Research Program."
+    "results": "Developed a working prototype capable of automating water collection, filtration, air drying, and sample preservation. The system later evolved into a rugged, ESP32-controlled sampler with Bluetooth communication and was successfully field-tested with researchers in the Adirondack lakes in October 2026. I presented the project at NERC 2026 and received $1,800 through Cornell’s Dean Archer Undergraduate Research Program.",
+    "links": {
+      "Project portfolio (PDF)": "documents/low-cost-edna-collection.pdf"
+    }
   },
   {
     "id": "fluorometer",
@@ -110,7 +114,7 @@ const projects = [
       "images/airxrp-box.jpg",
       "images/airxrp-code.jpg"
     ],
-    "institution": "DEKA Research & Development",
+    "institution": "DEKA Research & Development (summer 2026 internship)",
     "goal": "Develop an accessible, programmable quadrotor platform that introduces students to autonomous flight, robotics, and embedded programming through an educational aerospace competition.",
     "contributions": [
       "Designed a custom PCB shield interfacing the XRP controller with a flight controller, camera, and GPS receiver.",
